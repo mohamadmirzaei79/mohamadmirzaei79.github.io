@@ -4,6 +4,34 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
+.project-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.project-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-filter [aria-pressed="true"] {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--action-ink);
+}
+#project-count { padding-inline: 5px; color: var(--muted); font-size: 13px; }
+.scenario-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .project-grid .case {
   display: flex;
   flex-direction: column;

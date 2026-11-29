@@ -35,6 +35,34 @@ navigation.addEventListener("click", event => {
   }
 });
 
+const projectFilters = [...document.querySelectorAll("[data-project-filter]")];
+const projectCards = [...document.querySelectorAll("[data-project-group]")];
+if (projectFilters.length) {
+  const projectControls = document.getElementById("project-controls");
+  const count = document.getElementById("project-count");
+  function filterProjects(group) {
+    let visible = 0;
+    for (const card of projectCards) {
+      card.hidden = group !== "all" && card.dataset.projectGroup !== group;
+      if (!card.hidden) visible++;
+    }
+    for (const button of projectFilters) button.setAttribute("aria-pressed", String(button.dataset.projectFilter === group));
+    count.textContent = visible + " of " + projectCards.length + " projects";
+  }
+  const url = new URL(location.href);
+  const preset = url.searchParams.get("projects");
+  filterProjects(projectFilters.some(button => button.dataset.projectFilter === preset) ? preset : "all");
+  projectControls.hidden = false;
+  for (const button of projectFilters) button.addEventListener("click", () => {
+    const group = button.dataset.projectFilter;
+    filterProjects(group);
+    const current = new URL(location.href);
+    if (group === "all") current.searchParams.delete("projects");
+    else current.searchParams.set("projects", group);
+    history.replaceState(null, "", current);
+  });
+}
+
 const metricOptions = {
   p99: {label:"p99 latency", unit:"ms", format:value => value.toFixed(0)},
   rps: {label:"Throughput", unit:"req/s", format:value => value.toFixed(1)},

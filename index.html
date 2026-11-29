@@ -8,8 +8,8 @@
   <title>Mohamad Mirzaei | Backend &amp; DevOps Engineer</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./studio.css?v=stitch2">
-  <link rel="stylesheet" href="./modern.css?v=stitch3">
-  <script src="./studio.js?v=stitch3" defer></script>
+  <link rel="stylesheet" href="./modern.css?v=showcase1">
+  <script src="./studio.js?v=showcase1" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -68,9 +68,17 @@
   <section class="band" id="case-studies">
     <div class="wrap">
       <span class="anchor" id="work"></span>
-      <div class="section-head"><h2>Selected work</h2><p>Explore a workflow, its implementation and the decisions behind it.</p></div>
+      <div class="section-head"><h2>Selected work</h2><p>Try a sample workflow, then inspect the implementation behind it.</p></div>
+      <div class="project-controls" id="project-controls" hidden>
+        <div class="project-filter" role="group" aria-label="Filter projects">
+          <button type="button" class="button" data-project-filter="all" aria-pressed="true">All projects</button>
+          <button type="button" class="button" data-project-filter="erp" aria-pressed="false">ERP &amp; applied AI</button>
+          <button type="button" class="button" data-project-filter="reliability" aria-pressed="false">Reliability &amp; DevOps</button>
+        </div>
+        <p id="project-count" role="status"></p>
+      </div>
       <div class="project-grid">
-      <article class="case">
+      <article class="case" data-project-group="erp">
         <div class="case-copy">
           <p class="eyebrow">ERP &amp; Conversational AI</p>
           <h3>SupplyNote</h3>
@@ -90,11 +98,11 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/SupplyNote/" aria-label="Open the SupplyNote demo"><img src="./supplynote.png" alt="SupplyNote’s parts register, replenishment chart and order schedule" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol></div>
+          <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#observability">Run test queries and inspect response latency ↗</a></div>
         </div>
         <ul class="tags" aria-label="SupplyNote technologies"><li>ERP</li><li>scikit-learn</li><li>Node.js</li><li>Prometheus</li></ul>
       </article>
-      <article class="case">
+      <article class="case" data-project-group="reliability">
         <div class="case-copy">
           <p class="eyebrow">Incident operations</p>
           <h3>RelayDesk</h3>
@@ -114,11 +122,11 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/RelayDesk/" aria-label="Open the RelayDesk demo"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel incident"><h4>Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li>Inspect checkout latency</li><li>Record a mitigation</li><li>Review the shift briefing</li></ol></div>
+          <div class="technical-panel"><h4>Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li>Inspect checkout latency</li><li>Record a mitigation</li><li>Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff">Open and download the shift briefing ↗</a></div>
         </div>
         <ul class="tags" aria-label="RelayDesk technologies"><li>FastAPI</li><li>Django ORM</li><li>PostgreSQL</li><li>Node.js</li><li>Helm</li></ul>
       </article>
-      <article class="case">
+      <article class="case" data-project-group="reliability">
         <div class="case-copy">
           <p class="eyebrow">Release observability</p>
           <h3>ReleaseScope</h3>
@@ -138,11 +146,11 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/ReleaseScope/" aria-label="Open the ReleaseScope demo"><img src="./releasescope.png" alt="ReleaseScope’s verdict, before-and-after metrics and latency chart" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Checkout API · sample p95</h4><div class="comparison"><span>225 ms <small>Before</small></span><span aria-hidden="true">→</span><span>374 ms <small>After</small></span></div></div>
+          <div class="technical-panel"><h4>Checkout API · sample p95</h4><div class="comparison"><span>225 ms <small>Before</small></span><span aria-hidden="true">→</span><span>374 ms <small>After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95">Open the checkout regression report ↗</a></div>
         </div>
         <ul class="tags" aria-label="ReleaseScope technologies"><li>Python</li><li>FastAPI</li><li>HTTP metrics</li><li>Docker</li></ul>
       </article>
-      <article class="case">
+      <article class="case" data-project-group="erp">
         <div class="case-copy">
           <p class="eyebrow">ERPNext purchasing</p>
           <h3>LedgerGate</h3>
@@ -162,7 +170,7 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/LedgerGate/" aria-label="Open the LedgerGate demo"><img src="./ledgergate.png" alt="Stitch design preview of the LedgerGate purchase docket" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Purchase approval · sample workflow</h4><ol class="pipeline"><li>Inspect the order</li><li>Record a decision</li><li>Check the audit log</li></ol></div>
+          <div class="technical-panel"><h4>Purchase approval · sample workflow</h4><ol class="pipeline"><li>Inspect the order</li><li>Record a decision</li><li>Check the audit log</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/LedgerGate/?view=log">Explore and export the decision log ↗</a></div>
         </div>
         <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v15</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
       </article>
