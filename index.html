@@ -88,7 +88,7 @@
             <dl class="breakdown">
             <div><dt>Inventory projection</dt><dd>Start with on-hand units and apply open orders in date order. The register surfaces parts with a projected shortage.</dd></div>
             <div><dt>Grounded answers</dt><dd>A scikit-learn intent model routes questions to inventory queries. Responses cite the ERP records used to calculate the answer.</dd></div>
-            <div><dt>Response traces</dt><dd>Inspect time spent on intent routing and inventory lookups. The Node.js server exposes Prometheus metrics.</dd></div>
+            <div><dt>Evidence pipeline</dt><dd>Run the local Pipecat pipeline to retrieve ERP evidence in Qdrant, rerank the matches, and inspect stage timings and optional Langfuse traces.</dd></div>
             </dl>
           </details>
           <div class="actions">
@@ -100,7 +100,7 @@
           <a href="https://mohamadmirzaei79.github.io/SupplyNote/" aria-label="Open the SupplyNote demo"><img src="./supplynote.png" alt="SupplyNote’s parts register, replenishment chart and order schedule" width="1440" height="930" loading="lazy"></a>
           <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#observability">Run test queries and inspect response latency ↗</a></div>
         </div>
-        <ul class="tags" aria-label="SupplyNote technologies"><li>ERP</li><li>scikit-learn</li><li>Node.js</li><li>Prometheus</li></ul>
+        <ul class="tags" aria-label="SupplyNote technologies"><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
       </article>
       <article class="case" data-project-group="reliability">
         <div class="case-copy">
@@ -158,7 +158,7 @@
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
-            <div><dt>Frappe Desk</dt><dd>A searchable order register leads to a dedicated review page with line items and decision history.</dd></div>
+            <div><dt>Frappe Desk</dt><dd>On ERPNext 16, a searchable order register leads to a dedicated review page with line items and decision history.</dd></div>
             <div><dt>Spend controls</dt><dd>Company settings define the approval limit. A Purchase Order hook checks for a valid approval at submission.</dd></div>
             <div><dt>Audit trail</dt><dd>A custom DocType records reviewer decisions and notes. Editing reviewed order details requires a new approval.</dd></div>
             </dl>
@@ -172,7 +172,7 @@
           <a href="https://mohamadmirzaei79.github.io/LedgerGate/" aria-label="Open the LedgerGate demo"><img src="./ledgergate.png" alt="Stitch design preview of the LedgerGate purchase docket" width="1440" height="930" loading="lazy"></a>
           <div class="technical-panel"><h4>Purchase approval · sample workflow</h4><ol class="pipeline"><li>Inspect the order</li><li>Record a decision</li><li>Check the audit log</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/LedgerGate/?view=log">Explore and export the decision log ↗</a></div>
         </div>
-        <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v15</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
+        <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v16</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
       </article>
       </div>
     </div>
