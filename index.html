@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0d1420">
-  <meta name="description" content="Mohamad Mirzaei, Python backend and DevOps engineer. Explore architecture case studies, release telemetry, and engineering experience.">
+  <meta name="description" content="Mohamad Mirzaei, Python backend and DevOps engineer. Based in Isfahan and open to remote work. Explore tested Python services, Kubernetes operations and ERPNext applications.">
+  <meta property="og:title" content="Mohamad Mirzaei | Python Backend &amp; DevOps Engineer">
+  <meta property="og:description" content="Python services, Kubernetes operations and ERPNext workflows. Try a demo, read the tests or get in touch about remote roles.">
+  <meta property="og:image" content="https://mohamadmirzaei79.github.io/portrait.png">
+  <meta property="og:type" content="website">
   <title>Mohamad Mirzaei | Backend &amp; DevOps Engineer</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./studio.css?v=stitch2">
-  <link rel="stylesheet" href="./modern.css?v=showcase1">
+  <link rel="stylesheet" href="./modern.css?v=remote2">
   <script src="./studio.js?v=showcase1" defer></script>
 </head>
 <body id="top">
@@ -37,13 +41,13 @@
   <section class="hero" aria-labelledby="intro">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Available for remote work</p>
+        <p class="eyebrow"><span class="status-dot"></span> Open to remote roles · Isfahan, Iran</p>
         <h1 id="intro">Mohamad Mirzaei<span>.</span></h1>
         <p class="hero-role">Python Backend &amp; DevOps Engineer</p>
-        <p class="lede">I develop Python APIs and conversational applications, test how they behave across the stack, and deploy and monitor them on Kubernetes.</p>
+        <p class="lede">At Sobhan Tech, I build FastAPI services for assistants that retrieve and cite internal documents. I bring a DevOps background to that work, from deploying services on Kubernetes to investigating slow requests after a release.</p>
         <div class="actions">
-          <a class="button primary" href="#case-studies">Review case studies <span aria-hidden="true">↓</span></a>
-          <a class="button" href="#observability-evidence">Explore latency <span aria-hidden="true">↘</span></a>
+          <a class="button primary" href="#case-studies">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button" href="mailto:mirzaeim.mo@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           <a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
         </div>
         <dl class="quick-specs">
@@ -55,20 +59,19 @@
       <div class="identity-panel">
         <figure>
           <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei">
-          <figcaption><strong>Mohamad Mirzaei</strong><span>Isfahan, Iran · Remote</span></figcaption>
+          <figcaption><strong>Mohamad Mirzaei</strong><span>Isfahan, Iran · UTC+03:30</span></figcaption>
         </figure>
-        <dl class="environment">
-          <div><dt>Application stack</dt><dd>FastAPI / Chainlit / PostgreSQL</dd></div>
-          <div><dt>Deployment</dt><dd>Linux / Docker / GitLab CI/CD</dd></div>
-        </dl>
-        <a class="profile-lab" href="#observability-evidence"><span class="lab-wave" aria-hidden="true">∿</span><span><strong>Try the latency lab</strong><small>Cache surge and canary rollout simulations</small></span><span aria-hidden="true">↗</span></a>
+        <nav class="work-routes" aria-label="Browse work by role">
+          <a href="?projects=reliability#case-studies"><span>Platform &amp; reliability</span><strong>Incident response and release checks</strong></a>
+          <a href="?projects=erp#case-studies"><span>Backend &amp; applied AI</span><strong>ERP workflows and retrieval evaluation</strong></a>
+        </nav>
       </div>
     </div>
   </section>
   <section class="band" id="case-studies">
     <div class="wrap">
       <span class="anchor" id="work"></span>
-      <div class="section-head"><h2>Selected work</h2><p>Try a sample workflow, then inspect the implementation behind it.</p></div>
+      <div class="section-head"><h2>Selected work</h2><p>Four portfolio projects with fictional data. Each pairs a working browser demo with the code behind a decision.</p></div>
       <div class="project-controls" id="project-controls" hidden>
         <div class="project-filter" role="group" aria-label="Filter projects">
           <button type="button" class="button" data-project-filter="all" aria-pressed="true">All projects</button>
@@ -82,7 +85,7 @@
         <div class="case-copy">
           <p class="eyebrow">ERP &amp; Conversational AI</p>
           <h3>SupplyNote</h3>
-          <p>Trace a projected shortage from the warehouse register to the sales and purchase orders behind it.</p>
+          <p>Which order leaves a part short? Ask an inventory question, follow its cited records and check the answer against labeled examples.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
@@ -94,6 +97,7 @@
           <div class="actions">
             <a class="button primary" href="https://mohamadmirzaei79.github.io/SupplyNote/">Live demo ↗</a>
             <a class="button" href="https://github.com/mohamadmirzaei79/SupplyNote">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/evaluation.json">Inspect the six evaluation cases ↗</a>
           </div>
         </div>
         <div class="case-visual">
@@ -106,7 +110,7 @@
         <div class="case-copy">
           <p class="eyebrow">Incident operations</p>
           <h3>RelayDesk</h3>
-          <p>Follow a checkout incident from triage to mitigation and leave a briefing the next operator can act on.</p>
+          <p>Hand an incident to the next shift with a timeline of decisions. In the connected service, Kubernetes checks the full request path before routing traffic.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
@@ -118,6 +122,7 @@
           <div class="actions">
             <a class="button primary" href="https://mohamadmirzaei79.github.io/RelayDesk/">Live demo ↗</a>
             <a class="button" href="https://github.com/mohamadmirzaei79/RelayDesk">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/RelayDesk/blob/main/test_gateway.mjs">Read the dependency outage test ↗</a>
           </div>
         </div>
         <div class="case-visual">
@@ -130,7 +135,7 @@
         <div class="case-copy">
           <p class="eyebrow">Release observability</p>
           <h3>ReleaseScope</h3>
-          <p>Compare the hour before a deployment with the hour after and see which signals triggered a review.</p>
+          <p>Decide whether a rollout needs review. The dashboard explains the change in p95 and errors, and a Python command returns the same verdict to CI.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
@@ -142,6 +147,7 @@
           <div class="actions">
             <a class="button primary" href="https://mohamadmirzaei79.github.io/ReleaseScope/">Live demo ↗</a>
             <a class="button" href="https://github.com/mohamadmirzaei79/ReleaseScope">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/ReleaseScope/blob/main/release_gate.py">Inspect the CI release gate ↗</a>
           </div>
         </div>
         <div class="case-visual">
@@ -154,7 +160,7 @@
         <div class="case-copy">
           <p class="eyebrow">ERPNext purchasing</p>
           <h3>LedgerGate</h3>
-          <p>Review a purchase order against its company’s spend limit, request changes, and trace the final decision.</p>
+          <p>Review spending before an ERPNext purchase order is submitted. The Frappe app also gives each buying team a report of drafts covered by its company policy.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
@@ -166,6 +172,7 @@
           <div class="actions">
             <a class="button primary" href="https://mohamadmirzaei79.github.io/LedgerGate/">Live demo ↗</a>
             <a class="button" href="https://github.com/mohamadmirzaei79/LedgerGate">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/LedgerGate/tree/main/ledger_gate/ledger_gate/report/purchase_review_queue">Inspect the Frappe report ↗</a>
           </div>
         </div>
         <div class="case-visual">
@@ -175,6 +182,17 @@
         <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v16</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
       </article>
       </div>
+      <p class="archive-work">Earlier work in C# · <a href="https://github.com/mohamadmirzaei79/CodeStar">CodeStar positional text search ↗</a></p>
+    </div>
+  </section>
+  <section class="band experience" id="experience">
+    <div class="wrap">
+      <div class="section-head"><h2>Experience</h2><p>Professional work in backend engineering and service operations.</p></div>
+      <ol class="timeline">
+        <li><div class="timeline-date">Nov 2024 – Present</div><article><h3>Python Backend Developer</h3><p class="company">Sobhan Tech</p><ul><li>Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li>Contribute React and Next.js dashboards for administering chatbot applications.</li><li>Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
+        <li><div class="timeline-date">2022 – 2024</div><article><h3>DevOps Engineer</h3><p class="company">Mohaymen ICT Co.</p><ul><li>Containerized services and supported their migration to Linux environments.</li><li>Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li>Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
+      </ol>
+      <p class="archive-work"><strong>Education</strong> · B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</p>
     </div>
   </section>
   <section class="band lab" id="observability-evidence">
@@ -207,18 +225,9 @@
       </div>
     </div>
   </section>
-  <section class="band experience" id="experience">
-    <div class="wrap">
-      <div class="section-head"><h2>Experience</h2><p>From infrastructure and deployment to application development.</p></div>
-      <ol class="timeline">
-        <li><div class="timeline-date">Nov 2024 – Present</div><article><h3>Python Backend Developer</h3><p class="company">Sobhan Tech</p><ul><li>Develop Python APIs and conversational features using FastAPI, Chainlit, LangChain and Qdrant.</li><li>Contribute React and Next.js dashboards for administering chatbot applications.</li><li>Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
-        <li><div class="timeline-date">2022 – 2024</div><article><h3>DevOps Engineer</h3><p class="company">Mohaymen ICT Co.</p><ul><li>Containerized services and supported their migration to Linux environments.</li><li>Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li>Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
-      </ol>
-    </div>
-  </section>
   <section class="band" id="contact">
     <div class="wrap contact-card">
-      <div><h2>Let’s talk engineering.</h2><p>Open to remote backend and DevOps roles and freelance projects.</p><div class="actions"><a class="button primary" href="mailto:mirzaeim.mo@gmail.com">Email me ↗</a><a class="button" href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">Connect on LinkedIn ↗</a></div></div>
+      <div><h2>Get in touch</h2><p>I’m based in Isfahan (UTC+03:30) and open to remote Python backend and platform engineering roles, including contract work.</p><div class="actions"><a class="button primary" href="mailto:mirzaeim.mo@gmail.com">Email me ↗</a><a class="button" href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">Connect on LinkedIn ↗</a></div></div>
       <dl class="contact-links">
         <div><dt>Email</dt><dd><a href="mailto:mirzaeim.mo@gmail.com">mirzaeim.mo@gmail.com</a></dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/mohamadmirzaei79">@mohamadmirzaei79</a></dd></div>
