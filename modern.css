@@ -258,3 +258,8 @@ html[data-theme=dark] {
   .identity-panel figure img { width: 72px; height: 72px; object-fit: cover; }
   .identity-panel figure figcaption { flex-wrap: wrap; gap: 2px 12px; }
 }
+
+.project-grid .lead-case { border-top: 3px solid var(--accent); }
+.project-grid .lead-case .case-visual { order: 0; min-width: 0; }
+.project-grid .lead-case .case-visual img { width: 100%; height: auto; aspect-ratio: auto; }
+.project-grid .lead-case .tags { grid-column: 1 / -1; }

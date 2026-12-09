@@ -12,7 +12,7 @@
   <title>Mohamad Mirzaei | Backend &amp; DevOps Engineer</title>
   <link rel="icon" href="./mark.svg">
   <link rel="stylesheet" href="./studio.css?v=stitch2">
-  <link rel="stylesheet" href="./modern.css?v=remote2">
+  <link rel="stylesheet" href="./modern.css?v=integrations3">
   <script src="./studio.js?v=showcase1" defer></script>
 </head>
 <body id="top">
@@ -44,9 +44,9 @@
         <p class="eyebrow"><span class="status-dot"></span> Open to remote roles · Isfahan, Iran</p>
         <h1 id="intro">Mohamad Mirzaei<span>.</span></h1>
         <p class="hero-role">Python Backend &amp; DevOps Engineer</p>
-        <p class="lede">At Sobhan Tech, I build FastAPI services for assistants that retrieve and cite internal documents. I bring a DevOps background to that work, from deploying services on Kubernetes to investigating slow requests after a release.</p>
+        <p class="lede">At Sobhan Tech, I build FastAPI services for assistants that retrieve and cite internal documents. In my public projects, you can call an inventory assistant through MCP, inspect the records behind its answer and trace a release decision from raw measurements to CI.</p>
         <div class="actions">
-          <a class="button primary" href="#case-studies">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#case-studies">Explore the demos <span aria-hidden="true">↓</span></a>
           <a class="button" href="mailto:mirzaeim.mo@gmail.com">Email me <span aria-hidden="true">↗</span></a>
           <a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
         </div>
@@ -63,7 +63,7 @@
         </figure>
         <nav class="work-routes" aria-label="Browse work by role">
           <a href="?projects=reliability#case-studies"><span>Platform &amp; reliability</span><strong>Incident response and release checks</strong></a>
-          <a href="?projects=erp#case-studies"><span>Backend &amp; applied AI</span><strong>ERP workflows and retrieval evaluation</strong></a>
+          <a href="?projects=erp#case-studies"><span>AI integrations &amp; ERP</span><strong>Tool calls and cited order records</strong></a>
         </nav>
       </div>
     </div>
@@ -81,11 +81,11 @@
         <p id="project-count" role="status"></p>
       </div>
       <div class="project-grid">
-      <article class="case" data-project-group="erp">
+      <article class="case lead-case" data-project-group="erp">
         <div class="case-copy">
-          <p class="eyebrow">ERP &amp; Conversational AI</p>
+          <p class="eyebrow">AI tools &amp; ERP integration</p>
           <h3>SupplyNote</h3>
-          <p>Which order leaves a part short? Ask an inventory question, follow its cited records and check the answer against labeled examples.</p>
+          <p>A sales order takes projected stock from 42 units to −18. Ask the assistant which receipt closes the gap, then inspect the cited records in the tool response. A Python MCP adapter makes that same lookup available to other applications.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
@@ -97,14 +97,14 @@
           <div class="actions">
             <a class="button primary" href="https://mohamadmirzaei79.github.io/SupplyNote/">Live demo ↗</a>
             <a class="button" href="https://github.com/mohamadmirzaei79/SupplyNote">Source code ↗</a>
-            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/evaluation.json">Inspect the six evaluation cases ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/mcp_inventory.py">Read the Python MCP adapter ↗</a>
           </div>
         </div>
         <div class="case-visual">
-          <a href="https://mohamadmirzaei79.github.io/SupplyNote/" aria-label="Open the SupplyNote demo"><img src="./supplynote.png" alt="SupplyNote’s parts register, replenishment chart and order schedule" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#observability">Run test queries and inspect response latency ↗</a></div>
+          <a href="https://mohamadmirzaei79.github.io/SupplyNote/" aria-label="Open the SupplyNote demo"><img src="./inventory-evidence.png" alt="AX-240 starts at 42 units. SO-2041 takes it to −18, PO-1083 restores it to 30 and SO-2047 leaves 14." width="1200" height="570" loading="lazy"></a>
+          <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant">Ask a question and inspect its tool response ↗</a></div>
         </div>
-        <ul class="tags" aria-label="SupplyNote technologies"><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
+        <ul class="tags" aria-label="SupplyNote technologies"><li>Python MCP SDK</li><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
       </article>
       <article class="case" data-project-group="reliability">
         <div class="case-copy">
@@ -127,7 +127,7 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/RelayDesk/" aria-label="Open the RelayDesk demo"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li>Inspect checkout latency</li><li>Record a mitigation</li><li>Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff">Open and download the shift briefing ↗</a></div>
+          <div class="technical-panel"><h4>Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li>Inspect checkout latency</li><li>Record a mitigation</li><li>Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff">Filter the briefing by operator ↗</a></div>
         </div>
         <ul class="tags" aria-label="RelayDesk technologies"><li>FastAPI</li><li>Django ORM</li><li>PostgreSQL</li><li>Node.js</li><li>Helm</li></ul>
       </article>
@@ -152,7 +152,7 @@
         </div>
         <div class="case-visual">
           <a href="https://mohamadmirzaei79.github.io/ReleaseScope/" aria-label="Open the ReleaseScope demo"><img src="./releasescope.png" alt="ReleaseScope’s verdict, before-and-after metrics and latency chart" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Checkout API · sample p95</h4><div class="comparison"><span>225 ms <small>Before</small></span><span aria-hidden="true">→</span><span>374 ms <small>After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95">Open the checkout regression report ↗</a></div>
+          <div class="technical-panel"><h4>Checkout API · sample p95</h4><div class="comparison"><span>225 ms <small>Before</small></span><span aria-hidden="true">→</span><span>374 ms <small>After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95">Inspect and export the CI verdict ↗</a></div>
         </div>
         <ul class="tags" aria-label="ReleaseScope technologies"><li>Python</li><li>FastAPI</li><li>HTTP metrics</li><li>Docker</li></ul>
       </article>
@@ -160,7 +160,7 @@
         <div class="case-copy">
           <p class="eyebrow">ERPNext purchasing</p>
           <h3>LedgerGate</h3>
-          <p>Review spending before an ERPNext purchase order is submitted. The Frappe app also gives each buying team a report of drafts covered by its company policy.</p>
+          <p>Review spending before an ERPNext purchase order is submitted. Filter the docket to see how much spend awaits approval in each currency. The Frappe app also includes a company-specific report.</p>
           <details class="case-details">
             <summary>Read the architecture</summary>
             <dl class="breakdown">
