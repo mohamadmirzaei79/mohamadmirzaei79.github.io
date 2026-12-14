@@ -14,16 +14,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="./modern.css?v=desktop">
-  <script src="./fa.js?v=desktop" defer></script>
-  <script src="./studio.js?v=desktop" defer></script>
+  <link rel="stylesheet" href="./modern.css?v=desktop-motion">
+  <script src="./fa.js?v=desktop-motion" defer></script>
+  <script src="./desktop.js?v=desktop-motion" defer></script>
+  <script src="./studio.js?v=desktop-motion" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="navigation-box">
-      <a class="wordmark" href="#top" aria-label="Mohamad Mirzaei, home" data-i18n-label="homeLabel" dir="ltr">m.m</a>
+      <a class="wordmark" href="#top" aria-label="m.m — Mohamad Mirzaei, home" data-i18n-label="homeLabel" dir="ltr">m.m</a>
       <nav id="navigation" aria-label="Main navigation" data-i18n-label="navigation">
         <a href="#top" aria-current="page"><sup aria-hidden="true">1</sup><span data-i18n="home">Home</span></a>
         <a href="#about"><sup aria-hidden="true">2</sup><span data-i18n="about">About</span></a>
@@ -43,15 +44,21 @@
 <main id="main">
   <section class="desktop" id="home" data-screen aria-labelledby="intro">
     <div class="desktop-intro">
-      <p class="speech" data-i18n="welcome">Welcome!</p>
+      <p class="speech" id="avatar-speech" role="status" data-i18n="welcome">Welcome!</p>
       <div class="avatar avatar-home">
         <div class="avatar-tilt">
-          <img src="./avatar.png" alt="Illustrated avatar of Mohamad Mirzaei" data-i18n-alt="avatarAlt" width="520" height="520" fetchpriority="high">
-          <img class="avatar-blink" src="./avatar-blink.png" alt="" width="149" height="43">
+          <button class="avatar-face" id="avatar-face" type="button" aria-label="Change Mohamad’s expression" data-i18n-label="changeExpression" disabled>
+            <img class="avatar-portrait" src="./avatar.png?v=toy" alt="" width="520" height="520" fetchpriority="high">
+            <span class="avatar-eye avatar-eye-left" aria-hidden="true"><span></span></span>
+            <span class="avatar-eye avatar-eye-right" aria-hidden="true"><span></span></span>
+            <img class="face-layer avatar-blink" src="./avatar-blink.png?v=toy" alt="">
+            <img class="face-layer avatar-smile" src="./avatar-smile.png" alt="">
+            <img class="face-layer avatar-curious" src="./avatar-curious.png" alt="">
+          </button>
         </div>
       </div>
-      <h1 id="intro" data-i18n="desktopName">Hello, I’m Mohamad Mirzaei.</h1>
-      <p data-i18n="desktopRole">Python Backend &amp; DevOps Engineer based in Isfahan.</p>
+      <h1 id="intro" class="desktop-line"><span data-i18n="desktopName">Hello, I’m Mohamad Mirzaei.</span></h1>
+      <p class="desktop-line"><span data-i18n="desktopRole">Python Backend &amp; DevOps Engineer based in Isfahan.</span></p>
       <a class="desktop-hint" href="#case-studies" data-i18n="desktopHint">Explore the project icons ↗</a>
     </div>
     <nav class="desktop-apps" aria-label="Project shortcuts" data-i18n-label="shortcuts">
@@ -62,6 +69,13 @@
       <a class="app app-lab" href="?scenario=canary&amp;metric=p99#observability-evidence"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22h24M4 10h24m-16-6v24m9-24v24M4 24l7-10 5 3 6-8 6 3"/></svg></span><span data-i18n="labNav">Latency lab</span></a>
       <a class="app app-code" href="https://github.com/mohamadmirzaei79/CodeStar"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 10-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span lang="en">CodeStar ↗</span></a>
     </nav>
+    <aside class="quick-look" id="quick-look" aria-labelledby="preview-title" hidden>
+      <div class="preview-art"><img alt="" hidden><span class="preview-icon" aria-hidden="true"></span></div>
+      <div class="preview-meta"><h2 id="preview-title"></h2><button class="preview-close" type="button" aria-label="Close project preview" data-i18n-label="closePreview">×</button></div>
+      <p class="preview-category"></p>
+      <p class="preview-summary"></p>
+      <div class="preview-actions"><a class="button primary" href="#case-studies" data-i18n="openProject">Open ↗</a><span class="preview-hint" data-i18n="doubleClick">Double-click the icon to open</span></div>
+    </aside>
   </section>
   <section class="screen" id="case-studies" data-screen aria-label="Works" data-i18n-label="systems">
     <div class="wrap work-index">
@@ -204,7 +218,7 @@
   </section>
   <section class="screen about" id="about" data-screen aria-labelledby="about-title">
     <div class="about-intro wrap">
-      <img class="avatar" src="./avatar.png" width="180" height="180" alt="" loading="lazy">
+      <img class="avatar" src="./avatar.png?v=toy" width="180" height="180" alt="" loading="lazy">
       <h2 id="about-title" data-i18n="aboutIntro">Hello, I’m Mohamad. I’m a Python backend and DevOps engineer in Isfahan, Iran. I build services that explain their answers and delivery pipelines that make releases easy to verify.</h2>
       <a class="button primary" href="#experience" data-i18n="scrollExperience">Experience ↓</a>
     </div>
@@ -238,10 +252,11 @@
       <div class="screen-heading"><h2 id="contact-title" data-i18n="contactTitle">Get in touch!</h2><p class="muted" data-i18n="contactSubheading">I’m open to remote engineering roles.</p></div>
       <div class="conversation">
         <div class="conversation-header">
-          <img class="avatar" src="./avatar.png" width="46" height="46" alt="" loading="lazy">
+          <img class="avatar" src="./avatar.png?v=toy" width="46" height="46" alt="" loading="lazy">
           <strong data-i18n="name">Mohamad Mirzaei</strong>
         </div>
         <div class="messages">
+          <p class="conversation-time"><time></time></p>
           <p class="message" data-i18n="hello">Hey there!</p>
           <p class="message" data-i18n="contactNote">I’m based in Isfahan and open to remote Python backend and platform engineering roles, including contract work.</p>
           <p class="message" data-i18n="draftNote">Tell me what you’re working on. Your message opens as a draft in your email app.</p>

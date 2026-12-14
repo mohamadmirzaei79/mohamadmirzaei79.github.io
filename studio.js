@@ -69,22 +69,12 @@ for (const study of cases) {
 
 const screens = [...document.querySelectorAll("[data-screen]")];
 const home = document.getElementById("home");
-const avatar = home.querySelector(".avatar-tilt");
-const allowTilt = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-home.addEventListener("pointermove", event => {
-  if (!allowTilt.matches || event.pointerType !== "mouse") return;
-  const box = home.getBoundingClientRect();
-  const horizontal = ((event.clientX - box.left) / box.width - .5) * 2;
-  const vertical = ((event.clientY - box.top) / box.height - .5) * 2;
-  avatar.style.transform = `perspective(550px) rotateY(${horizontal * 12}deg) rotateX(${-vertical * 9}deg)`;
-});
-function resetTilt() { avatar.style.transform = ""; }
-home.addEventListener("pointerleave", resetTilt);
-allowTilt.addEventListener("change", resetTilt);
 const work = document.getElementById("case-studies");
 const workIndex = document.querySelector(".work-index");
 const workDetails = document.querySelector(".project-details");
 const navigation = [...document.querySelectorAll('#navigation a')];
+const allowMotion = matchMedia("(prefers-reduced-motion: no-preference)");
+let previousView;
 function showScreen(focusHeading = false) {
   const target = document.getElementById(location.hash.slice(1));
   const screen = target?.closest("[data-screen]") ?? home;
@@ -99,6 +89,15 @@ function showScreen(focusHeading = false) {
   for (const link of navigation) {
     if (link.hash === navHash) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
+  }
+  const view = study ?? screen;
+  if (view !== previousView) {
+    desktop.show(screen === home);
+    if (focusHeading && view !== home && allowMotion.matches) {
+      view.animate([{opacity:0, transform:"translateY(8px)"}, {opacity:1, transform:"none"}],
+        {duration:290, easing:"ease-out"});
+    }
+    previousView = view;
   }
 
   const innerAnchor = target && target !== screen && target !== study && screen.contains(target);
@@ -123,6 +122,7 @@ document.querySelector(".skip").addEventListener("click", event => {
 
 const languageToggle = document.querySelector(".language");
 const clock = document.querySelector(".local-clock");
+const chatTime = document.querySelector(".conversation-time time");
 const translations = [];
 for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"], ["i18n-alt", "alt"], ["i18n-placeholder", "placeholder"]]) {
   for (const element of document.querySelectorAll(`[data-${marker}]`)) {
@@ -135,6 +135,7 @@ for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"],
 }
 let language = "en";
 const text = (key, fallback) => language === "fa" ? (persian[key] ?? fallback) : fallback;
+const desktop = setupDesktop(home, text);
 function updateClock() {
   const now = new Date();
   clock.dateTime = now.toISOString();
@@ -142,6 +143,11 @@ function updateClock() {
     timeZone:"Asia/Tehran", weekday:"short", day:"numeric", month:"short",
     hour:"2-digit", minute:"2-digit", hourCycle:"h23"
   }).format(now);
+  chatTime.dateTime = now.toISOString();
+  const localTime = new Intl.DateTimeFormat(language === "fa" ? "fa-IR" : "en-GB", {
+    timeZone:"Asia/Tehran", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  }).format(now);
+  chatTime.textContent = text("chatToday", "Today · {time}").replace("{time}", localTime);
 }
 
 const projectFilters = [...document.querySelectorAll("[data-project-filter]")];
@@ -301,6 +307,7 @@ function setLanguage(value) {
   if (scenarios) render();
   if (labFailed) showLabError();
   updateClock();
+  desktop.syncLanguage();
 }
 
 let savedLanguage = "en";

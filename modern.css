@@ -184,21 +184,77 @@ summary { color: var(--accent); }
   background: var(--surface);
 }
 .avatar { display: block; max-width: 100%; margin-inline: auto; overflow: visible; }
-.avatar-home { width: clamp(155px, 19.5vw, 260px); aspect-ratio: 1; filter: drop-shadow(0 13px 16px #3755854d); }
+.avatar-home { width: clamp(162px, 22vw, 290px); aspect-ratio: 1; filter: drop-shadow(0 13px 16px #3755854d); }
 .avatar-tilt { position: relative; }
-.avatar-blink {
+.avatar-face {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 30%;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.avatar-face:disabled { cursor: default; }
+.avatar-portrait { width: 100%; }
+.avatar-eye {
+  /* The clipping paths follow the two visible eye openings in the portrait. */
   position: absolute;
-  /* Align the cropped eyelids with their location in the full avatar. */
-  top: 33.65%;
-  left: 38.28%;
-  width: 28.63%;
-  height: 8.21%;
+  top: 43.86%;
+  height: 4.71%;
+  background: radial-gradient(ellipse at 52% 78%, #fff8f8 24%, #efe3e4 69%, #cbb2aa 100%);
   opacity: 0;
-  mask-image: radial-gradient(ellipse closest-side, #000 75%, transparent);
   pointer-events: none;
 }
+.avatar-eye-left {
+  left: 37.32%;
+  width: 10.29%;
+  clip-path: polygon(0 70%, 7% 44%, 18% 23%, 35% 7%, 53% 0, 71% 9%, 84% 34%, 94% 60%, 100% 85%, 85% 88%, 68% 96%, 47% 100%, 27% 99%, 12% 90%, 5% 80%);
+}
+.avatar-eye-right {
+  left: 57.42%;
+  width: 9.73%;
+  clip-path: polygon(0 85%, 6% 57%, 17% 29%, 33% 9%, 50% 0, 66% 5%, 81% 21%, 93% 47%, 100% 72%, 94% 83%, 82% 94%, 65% 100%, 46% 100%, 25% 95%, 12% 89%);
+}
+.avatar-face.has-gaze .avatar-eye { opacity: 1; }
+.avatar-eye > span {
+  position: absolute;
+  top: 50%;
+  left: 51%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("./avatar-iris.png") center / cover no-repeat;
+  transform: translate(calc(-50% + 33% * var(--gaze-x, 0)), calc(-50% + 20% * var(--gaze-y, 0)));
+}
+.face-layer {
+  position: absolute;
+  opacity: 0;
+  mask-image: linear-gradient(to right, transparent, #000 10% 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 14% 86%, transparent);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+.avatar-blink { top: 41.31%; left: 34.93%; width: 34.93%; height: 11.48%; }
+.avatar-smile, .avatar-curious { top: 58.45%; left: 35.96%; width: 32.62%; height: 17.86%; }
+.avatar-face[data-expression="smile"] .avatar-smile,
+.avatar-face[data-expression="curious"] .avatar-curious { opacity: 1; }
 .desktop-intro h1 { margin-top: 19px; font-size: clamp(1.1rem, 2.3vw, 1.45rem); text-wrap: balance; }
 .desktop-intro > p:not(.speech) { margin-top: 4px; color: var(--muted); font-size: .9rem; text-wrap: balance; }
+.desktop-line { display: grid; }
+.desktop-line > span { grid-area: 1 / 1; }
+.typed-output { display: none; pointer-events: none; }
+.is-typing > span:first-child { opacity: 0; }
+.is-typing .typed-output { display: block; }
+.is-typing .typed-output:not(:empty)::after {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: .88em;
+  margin-inline-start: 2px;
+  background: currentColor;
+}
 .desktop-hint { display: inline-block; margin-top: 12px; color: var(--accent); font-size: .78rem; font-weight: 600; }
 .desktop-hint:hover { text-decoration: underline; }
 .desktop-apps { position: absolute; inset: 0; pointer-events: none; }
@@ -235,7 +291,7 @@ summary { color: var(--accent); }
   color: #fff;
   box-shadow: 0 7px 18px #314a7429, inset 0 1px 2px #ffffff48;
 }
-.app-icon svg {
+.app-icon svg, .preview-icon svg {
   width: 54%;
   fill: none;
   stroke: currentColor;
@@ -245,6 +301,35 @@ summary { color: var(--accent); }
 }
 .app:is(:hover, :focus-visible) .app-icon { transform: translateY(-5px) scale(1.07); box-shadow: 0 10px 23px color-mix(in srgb, var(--app-color) 39%, transparent); }
 .app:hover > span:last-child { text-decoration: underline; text-underline-offset: 3px; }
+.app[aria-expanded="true"] .app-icon { outline: 3px solid color-mix(in srgb, var(--accent) 32%, transparent); outline-offset: 3px; }
+.app[aria-expanded="true"] > span:last-child { border-radius: 4px; background: var(--accent); color: var(--outer); padding-inline: 4px; }
+.quick-look {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 5px;
+  width: min(255px, calc(100% - 16px));
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--surface);
+  box-shadow: 0 14px 36px #25375245;
+}
+.quick-look[data-placement="above"] { transform-origin: center bottom; }
+.quick-look[data-placement="below"] { transform-origin: center top; }
+.preview-art { display: grid; place-items: center; height: 111px; overflow: hidden; border-radius: 8px; background: color-mix(in srgb, var(--preview-color) 24%, var(--soft)); }
+.preview-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.preview-icon { display: grid; place-items: center; width: 55px; aspect-ratio: 1; border-radius: 12px; background: var(--preview-color); color: white; }
+.preview-meta { display: flex; align-items: center; justify-content: space-between; gap: 5px; padding-inline-start: 3px; }
+.preview-meta h2 { font-size: 1rem; }
+.preview-close { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: var(--soft); color: var(--ink); font-size: 1.1rem; }
+.preview-close:hover { background: var(--line); }
+.preview-category, .preview-summary { padding-inline: 3px; }
+.preview-category { color: var(--muted); font-size: .727rem; font-weight: 600; }
+.preview-summary { min-height: 2.65em; font-size: .82rem; line-height: 1.35; }
+.preview-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.preview-actions .button { min-height: 34px; }
+.preview-hint { color: var(--muted); font-size: .7rem; }
 
 /* Work gallery and browser-style case studies. */
 .screen { padding-bottom: 16px; }
@@ -376,6 +461,7 @@ summary { color: var(--accent); }
 .conversation { max-width: 465px; margin-inline: auto; }
 .conversation-header { display: grid; justify-items: center; gap: 5px; padding: 16px; border-bottom: 1px solid var(--line); font-size: .85rem; }
 .messages { display: grid; justify-items: start; gap: 7px; padding: 16px; }
+.conversation-time { justify-self: center; margin-bottom: 5px; color: var(--muted); font-size: .75rem; }
 .message { width: fit-content; max-width: 90%; padding: 8px 11px; border-radius: 14px; border-end-start-radius: 4px; background: var(--soft); font-size: .9rem; }
 #contact-form, .conversation-links { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 0 16px 12px; }
 #contact-message { flex: 1; min-width: min(150px, 100%); padding: 8px 10px; resize: vertical; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
@@ -418,19 +504,38 @@ summary { color: var(--accent); }
   .header-contact { display: none; }
   .toolkit { grid-template-columns: 1fr; }
 }
+@media (hover: none) {
+  .preview-hint { display: none; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .app-icon, .work-image img { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
-  .desktop-intro { animation: desktop-arrive 420ms ease-out both; }
-  .avatar-home { animation: avatar-float 5s ease-in-out infinite; }
-  .avatar-tilt { transition: transform 240ms ease-out; }
-  .avatar-blink { animation: avatar-blink 8s linear infinite; }
+  .desktop-intro { animation: desktop-arrive 490ms ease-out both; }
+  .desktop .app { animation: desktop-arrive 430ms cubic-bezier(.2,.75,.35,1) both; }
+  .desktop .app:nth-child(2) { animation-delay: 65ms; }
+  .desktop .app:nth-child(3) { animation-delay: 130ms; }
+  .desktop .app:nth-child(4) { animation-delay: 195ms; }
+  .desktop .app:nth-child(5) { animation-delay: 260ms; }
+  .desktop .app:nth-child(6) { animation-delay: 325ms; }
+  .avatar-home { animation: avatar-float 4.2s ease-in-out infinite; }
+  .avatar-tilt { transition: transform 235ms ease-out; }
+  .avatar-eye { transition: opacity 85ms ease-out; }
+  .avatar-eye > span { transition: transform 90ms ease-out; }
+  .avatar-smile, .avatar-curious { transition: opacity 140ms ease-out; }
+  .avatar-blink { animation: avatar-blink 10s linear infinite; }
+  .typed-output::after, .status-dot { animation: quiet-pulse 1.9s ease-in-out infinite; }
+  .case-panel:not([hidden]) { animation: desktop-arrive 200ms ease-out both; }
+  #navigation a { transition: background-color 160ms ease-out, color 160ms ease-out; }
   @keyframes avatar-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px) rotate(-1.5deg); }
+    0%, 100% { transform: translateY(0) rotate(.6deg); }
+    50% { transform: translateY(-8px) rotate(-1.2deg); }
   }
   @keyframes avatar-blink {
-    0%, 31%, 34%, 82%, 85%, 100% { opacity: 0; }
-    32%, 33%, 83%, 84% { opacity: 1; }
+    0%, 19%, 21.6%, 64%, 66.4%, 68%, 70.2%, 100% { opacity: 0; }
+    19.9%, 20.6%, 64.9%, 65.5%, 68.9%, 69.3% { opacity: 1; }
+  }
+  @keyframes quiet-pulse {
+    0%, 100% { opacity: .68; }
+    50% { opacity: 1; }
   }
   @keyframes desktop-arrive {
     from { opacity: 0; transform: translateY(7px); }
