@@ -1,241 +1,247 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090c18">
+  <meta name="theme-color" content="#0b0f14">
   <meta name="description" content="Mohamad Mirzaei, Python backend and DevOps engineer. Based in Isfahan and open to remote work. Explore tested Python services, Kubernetes operations and ERPNext applications.">
   <meta property="og:title" content="Mohamad Mirzaei | Python Backend &amp; DevOps Engineer">
   <meta property="og:description" content="Python services, Kubernetes operations and ERPNext workflows. Try a demo, read the tests or get in touch about remote roles.">
   <meta property="og:image" content="https://mohamadmirzaei79.github.io/portrait.png">
   <meta property="og:type" content="website">
   <title>Mohamad Mirzaei | Backend &amp; DevOps Engineer</title>
-  <link rel="icon" href="./mark.svg">
-  <link rel="stylesheet" href="./studio.css?v=stitch2">
-  <link rel="stylesheet" href="./modern.css?v=neon1">
-  <script src="./studio.js?v=neon1" defer></script>
+  <link rel="icon" href="./mark.svg?v=neon-studio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="./modern.css?v=neon-studio">
+  <script src="./fa.js?v=neon-studio" defer></script>
+  <script src="./studio.js?v=neon-studio" defer></script>
 </head>
 <body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top"><span class="monogram" aria-hidden="true">MM</span><span>Mohamad Mirzaei<small>Backend &amp; DevOps Engineer</small></span></a>
-    <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
-    <nav id="navigation" aria-label="Main navigation">
-      <a href="#case-studies">Case studies</a>
-      <a href="#observability-evidence">Latency lab</a>
-      <a href="#engineering-toolkit">Toolkit</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
+    <a class="wordmark" href="#top" dir="ltr">mirzaei.dev</a>
+    <button class="menu button" type="button" aria-controls="navigation" aria-expanded="false" data-i18n="menu" hidden>Menu</button>
+    <nav id="navigation" aria-label="Main navigation" data-i18n-label="navigation">
+      <a href="#case-studies" data-i18n="systems">Systems</a>
+      <a href="#engineering-toolkit" data-i18n="toolkit">Capabilities</a>
+      <a href="#observability-evidence" data-i18n="labNav">Latency lab</a>
+      <a href="#experience" data-i18n="experience">Experience</a>
+      <a href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a>
     </nav>
-    <div class="header-links" aria-label="External profiles">
-      <a href="https://github.com/mohamadmirzaei79" aria-label="GitHub">GH</a>
-      <a href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a" aria-label="LinkedIn">LI</a>
-      <a href="mailto:mirzaeim.mo@gmail.com" aria-label="Email">Email</a>
+    <div class="header-actions">
+      <button class="language button" type="button" lang="fa" hidden>فارسی</button>
+      <button class="theme button" type="button" aria-label="Light theme" data-i18n-label="lightTheme" aria-pressed="false" hidden>◐</button>
+      <a class="button primary" href="#contact" data-i18n="hire">Hire</a>
     </div>
-    <a class="header-cv" href="./Mohamad_Mirzaei_Resume_EN.pdf" download>Resume PDF <span aria-hidden="true">↓</span></a>
-    <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false" hidden>◐</button>
   </div>
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="intro">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> Open to remote roles · Isfahan, Iran</p>
-        <h1 id="intro">Mohamad <span>Mirzaei.</span></h1>
-        <p class="hero-role">Python Backend &amp; DevOps Engineer</p>
-        <p class="lede">At Sobhan Tech, I build FastAPI services for assistants that retrieve and cite internal documents. In my public projects, you can call an inventory assistant through MCP, inspect the records behind its answer and trace a release decision from raw measurements to CI.</p>
-        <div class="actions">
-          <a class="button primary" href="#case-studies">Explore the demos <span aria-hidden="true">↓</span></a>
-          <a class="button" href="mailto:mirzaeim.mo@gmail.com">Email me <span aria-hidden="true">↗</span></a>
-          <a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download>Download CV (PDF) <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow availability"><span aria-hidden="true">⚡</span><span data-i18n="availability">UTC+03:30 · Available for remote work</span></p>
+        <h1 id="intro" data-i18n="heroTitle">High-throughput backends, AI &amp; resilient cloud.</h1>
+        <p class="lede" data-i18n="heroBio">I’m Mohamad Mirzaei, a Python backend and DevOps engineer. I build APIs, AI assistants that cite their sources, and the infrastructure that keeps them running.</p>
+        <div class="actions hero-actions">
+          <a class="button primary" href="#contact" data-i18n="hireRemote">Hire remote ↗</a>
+          <a class="button" href="#case-studies" data-i18n="explore">Explore systems ↓</a>
         </div>
         <dl class="quick-specs">
-          <div><dt>Backend</dt><dd>Python · FastAPI · Django</dd></div>
-          <div><dt>Delivery</dt><dd>Kubernetes · Helm · Argo CD</dd></div>
-          <div><dt>Monitoring</dt><dd>Prometheus · Grafana</dd></div>
+          <div><dt data-i18n="backend">Backend</dt><dd lang="en" dir="ltr">Python · FastAPI · Django</dd></div>
+          <div><dt data-i18n="delivery">Delivery</dt><dd lang="en" dir="ltr">Kubernetes · Helm · Argo CD</dd></div>
+          <div><dt data-i18n="monitoring">Monitoring</dt><dd lang="en" dir="ltr">Prometheus · Grafana</dd></div>
         </dl>
       </div>
-      <div class="identity-panel">
-        <figure>
-          <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei">
-          <figcaption><strong>Mohamad Mirzaei</strong><span>Isfahan, Iran · UTC+03:30</span></figcaption>
-        </figure>
-        <nav class="work-routes" aria-label="Browse work by role">
-          <a href="?projects=reliability#case-studies"><span>Platform &amp; reliability</span><strong>Incident response and release checks</strong></a>
-          <a href="?projects=erp#case-studies"><span>AI integrations &amp; ERP</span><strong>Tool calls and cited order records</strong></a>
-        </nav>
-      </div>
+      <figure class="identity-panel">
+        <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei" data-i18n-alt="name" fetchpriority="high">
+        <figcaption>
+          <strong data-i18n="name">Mohamad Mirzaei</strong>
+          <span class="location" data-i18n="location">Isfahan, Iran · UTC+03:30</span>
+          <span class="profile-role" data-i18n="role">Python Backend · DevOps · AI</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
   <section class="band" id="case-studies">
     <div class="wrap">
       <span class="anchor" id="work"></span>
-      <div class="section-head"><h2>Selected work</h2><p>Four portfolio projects with fictional data. Each pairs a working browser demo with the code behind a decision.</p></div>
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="workKicker">SELECTED SYSTEMS</p>
+        <h2 data-i18n="workTitle">Built for scale &amp; reliability.</h2>
+        <p data-i18n="workIntro">Try four working demos with sample data and follow the decisions back to the code.</p>
+      </div>
       <div class="project-controls" id="project-controls" hidden>
-        <div class="project-filter" role="group" aria-label="Filter projects">
-          <button type="button" class="button" data-project-filter="all" aria-pressed="true">All projects</button>
-          <button type="button" class="button" data-project-filter="erp" aria-pressed="false">ERP &amp; applied AI</button>
-          <button type="button" class="button" data-project-filter="reliability" aria-pressed="false">Reliability &amp; DevOps</button>
+        <div class="project-filter" role="group" aria-label="Filter projects" data-i18n-label="filterProjects">
+          <button type="button" class="chip" data-project-filter="all" aria-pressed="true" data-i18n="all">All</button>
+          <button type="button" class="chip" data-project-filter="erp" aria-pressed="false" data-i18n="aiErp">AI &amp; ERP</button>
+          <button type="button" class="chip" data-project-filter="backend" aria-pressed="false" data-i18n="backend">Backend</button>
+          <button type="button" class="chip" data-project-filter="reliability" aria-pressed="false" data-i18n="devops">DevOps</button>
         </div>
         <p id="project-count" role="status"></p>
       </div>
       <div class="project-grid">
-      <article class="case lead-case" data-project-group="erp">
+      <article class="case lead-case" data-project-group="erp backend">
+        <a class="case-image" href="https://mohamadmirzaei79.github.io/SupplyNote/"><img src="./inventory-evidence.png" alt="AX-240 inventory projection showing the receipt that closes a stock shortage" data-i18n-alt="supplyImage" width="1200" height="570" loading="lazy"></a>
         <div class="case-copy">
-          <p class="eyebrow">AI tools &amp; ERP integration</p>
-          <h3>SupplyNote</h3>
-          <p>A sales order takes projected stock from 42 units to −18. Ask the assistant which receipt closes the gap, then inspect the cited records in the tool response. A Python MCP adapter makes that same lookup available to other applications.</p>
+          <p class="eyebrow" data-i18n="supplyKicker">AI tools &amp; ERP integration</p>
+          <h3 lang="en">SupplyNote</h3>
+          <p data-i18n="supplyIntro">A sales order takes projected stock from 42 units to −18. Ask the assistant which receipt closes the gap, then inspect the cited ERP records in its tool response. A Python MCP adapter exposes the same lookup to other apps.</p>
           <details class="case-details">
-            <summary>Read the architecture</summary>
+            <summary data-i18n="architecture">Read the architecture</summary>
             <dl class="breakdown">
-            <div><dt>Inventory projection</dt><dd>Start with on-hand units and apply open orders in date order. The register surfaces parts with a projected shortage.</dd></div>
-            <div><dt>Grounded answers</dt><dd>A scikit-learn intent model routes questions to inventory queries. Responses cite the ERP records used to calculate the answer.</dd></div>
-            <div><dt>Evidence pipeline</dt><dd>Run the local Pipecat pipeline to retrieve ERP evidence in Qdrant, rerank the matches, and inspect stage timings and optional Langfuse traces.</dd></div>
+            <div><dt data-i18n="inventoryProjection">Inventory projection</dt><dd data-i18n="inventoryProjectionNote">Start with on-hand units and apply open orders in date order. The register surfaces parts with a projected shortage.</dd></div>
+            <div><dt data-i18n="groundedAnswers">Grounded answers</dt><dd data-i18n="groundedAnswersNote">A scikit-learn intent model routes questions to inventory queries. Responses cite the ERP records used to calculate the answer.</dd></div>
+            <div><dt data-i18n="evidencePipeline">Evidence pipeline</dt><dd data-i18n="evidencePipelineNote">Run the local Pipecat pipeline to retrieve ERP evidence in Qdrant, rerank the matches, and inspect stage timings and optional Langfuse traces.</dd></div>
             </dl>
           </details>
           <div class="actions">
-            <a class="button primary" href="https://mohamadmirzaei79.github.io/SupplyNote/">Live demo ↗</a>
-            <a class="button" href="https://github.com/mohamadmirzaei79/SupplyNote">Source code ↗</a>
-            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/mcp_inventory.py">Read the Python MCP adapter ↗</a>
+            <a class="button primary" href="https://mohamadmirzaei79.github.io/SupplyNote/" data-i18n="demo">Live demo ↗</a>
+            <a class="button" href="https://github.com/mohamadmirzaei79/SupplyNote" data-i18n="source">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/mcp_inventory.py" data-i18n="mcpAdapter">Read the Python MCP adapter ↗</a>
           </div>
         </div>
-        <div class="case-visual">
-          <a href="https://mohamadmirzaei79.github.io/SupplyNote/" aria-label="Open the SupplyNote demo"><img src="./inventory-evidence.png" alt="AX-240 starts at 42 units. SO-2041 takes it to −18, PO-1083 restores it to 30 and SO-2047 leaves 14." width="1200" height="570" loading="lazy"></a>
-          <div class="technical-panel"><h4>Question to evidence</h4><ol class="pipeline"><li>Buyer question</li><li>Intent classifier</li><li>ERP projection</li><li>Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant">Ask a question and inspect its tool response ↗</a></div>
-        </div>
+        <div class="technical-panel"><h4 data-i18n="questionToEvidence">Question to evidence</h4><ol class="pipeline"><li data-i18n="buyerQuestion">Buyer question</li><li data-i18n="intentClassifier">Intent classifier</li><li data-i18n="erpProjection">ERP projection</li><li data-i18n="citedAnswer">Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant" data-i18n="supplyScenario">Ask a question and inspect its tool response ↗</a></div>
         <ul class="tags" aria-label="SupplyNote technologies"><li>Python MCP SDK</li><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
       </article>
-      <article class="case" data-project-group="reliability">
+      <article class="case" data-project-group="reliability backend">
+        <a class="case-image" href="https://mohamadmirzaei79.github.io/RelayDesk/"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" data-i18n-alt="relayImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
-          <p class="eyebrow">Incident operations</p>
-          <h3>RelayDesk</h3>
-          <p>Hand an incident to the next shift with a timeline of decisions. In the connected service, Kubernetes checks the full request path before routing traffic.</p>
+          <p class="eyebrow" data-i18n="relayKicker">Incident operations</p>
+          <h3 lang="en">RelayDesk</h3>
+          <p data-i18n="relayIntro">Hand an incident to the next shift with a timeline of decisions. In the connected service, Kubernetes checks the full request path before routing traffic.</p>
           <details class="case-details">
-            <summary>Read the architecture</summary>
+            <summary data-i18n="architecture">Read the architecture</summary>
             <dl class="breakdown">
-            <div><dt>Operator workflow</dt><dd>The response board groups incidents by stage. Open a card to inspect the timeline and submit an update.</dd></div>
-            <div><dt>Write consistency</dt><dd>The Node.js gateway forwards updates to FastAPI. The PostgreSQL transaction saves the incident and its timeline entry together.</dd></div>
-            <div><dt>Delivery</dt><dd>The repository includes Docker Compose for local evaluation, Helm manifests and a cross-service integration test.</dd></div>
+            <div><dt data-i18n="operatorWorkflow">Operator workflow</dt><dd data-i18n="operatorWorkflowNote">The response board groups incidents by stage. Open a card to inspect the timeline and submit an update.</dd></div>
+            <div><dt data-i18n="writeConsistency">Write consistency</dt><dd data-i18n="writeConsistencyNote">The Node.js gateway forwards updates to FastAPI. The PostgreSQL transaction saves the incident and its timeline entry together.</dd></div>
+            <div><dt data-i18n="delivery">Delivery</dt><dd data-i18n="relayDeliveryNote">The repository includes Docker Compose for local evaluation, Helm manifests and a cross-service integration test.</dd></div>
             </dl>
           </details>
           <div class="actions">
-            <a class="button primary" href="https://mohamadmirzaei79.github.io/RelayDesk/">Live demo ↗</a>
-            <a class="button" href="https://github.com/mohamadmirzaei79/RelayDesk">Source code ↗</a>
-            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/RelayDesk/blob/main/test_gateway.mjs">Read the dependency outage test ↗</a>
+            <a class="button primary" href="https://mohamadmirzaei79.github.io/RelayDesk/" data-i18n="demo">Live demo ↗</a>
+            <a class="button" href="https://github.com/mohamadmirzaei79/RelayDesk" data-i18n="source">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/RelayDesk/blob/main/test_gateway.mjs" data-i18n="outageTest">Read the dependency outage test ↗</a>
           </div>
         </div>
-        <div class="case-visual">
-          <a href="https://mohamadmirzaei79.github.io/RelayDesk/" aria-label="Open the RelayDesk demo"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li>Inspect checkout latency</li><li>Record a mitigation</li><li>Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff">Filter the briefing by operator ↗</a></div>
-        </div>
+        <div class="technical-panel"><h4 data-i18n="relayWorkflow">Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li data-i18n="checkoutLatency">Inspect checkout latency</li><li data-i18n="mitigation">Record a mitigation</li><li data-i18n="shiftBriefing">Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff" data-i18n="relayScenario">Filter the briefing by operator ↗</a></div>
         <ul class="tags" aria-label="RelayDesk technologies"><li>FastAPI</li><li>Django ORM</li><li>PostgreSQL</li><li>Node.js</li><li>Helm</li></ul>
       </article>
       <article class="case" data-project-group="reliability">
+        <a class="case-image" href="https://mohamadmirzaei79.github.io/ReleaseScope/"><img src="./releasescope.png" alt="ReleaseScope’s verdict, before-and-after metrics and latency chart" data-i18n-alt="releaseImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
-          <p class="eyebrow">Release observability</p>
-          <h3>ReleaseScope</h3>
-          <p>Decide whether a rollout needs review. The dashboard explains the change in p95 and errors, and a Python command returns the same verdict to CI.</p>
+          <p class="eyebrow" data-i18n="releaseKicker">Release observability</p>
+          <h3 lang="en">ReleaseScope</h3>
+          <p data-i18n="releaseIntro">Decide whether a rollout needs review. The dashboard explains the change in p95 and errors, and a Python command returns the same verdict to CI.</p>
           <details class="case-details">
-            <summary>Read the architecture</summary>
+            <summary data-i18n="architecture">Read the architecture</summary>
             <dl class="breakdown">
-            <div><dt>Window comparison</dt><dd>Compute p95 latency and the HTTP 5xx rate from request-level data in each window.</dd></div>
-            <div><dt>Explainable review rules</dt><dd>Flag a release when p95 rises by more than 25% or the 5xx rate rises by more than 0.5 percentage points.</dd></div>
-            <div><dt>Reproducible examples</dt><dd>The Python analysis engine supplies both the FastAPI endpoint and the seeded sample reports in the browser demo.</dd></div>
+            <div><dt data-i18n="windowComparison">Window comparison</dt><dd data-i18n="windowComparisonNote">Compute p95 latency and the HTTP 5xx rate from request-level data in each window.</dd></div>
+            <div><dt data-i18n="reviewRules">Explainable review rules</dt><dd data-i18n="reviewRulesNote">Flag a release when p95 rises by more than 25% or the 5xx rate rises by more than 0.5 percentage points.</dd></div>
+            <div><dt data-i18n="reproducible">Reproducible examples</dt><dd data-i18n="reproducibleNote">The Python analysis engine supplies both the FastAPI endpoint and the seeded sample reports in the browser demo.</dd></div>
             </dl>
           </details>
           <div class="actions">
-            <a class="button primary" href="https://mohamadmirzaei79.github.io/ReleaseScope/">Live demo ↗</a>
-            <a class="button" href="https://github.com/mohamadmirzaei79/ReleaseScope">Source code ↗</a>
-            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/ReleaseScope/blob/main/release_gate.py">Inspect the CI release gate ↗</a>
+            <a class="button primary" href="https://mohamadmirzaei79.github.io/ReleaseScope/" data-i18n="demo">Live demo ↗</a>
+            <a class="button" href="https://github.com/mohamadmirzaei79/ReleaseScope" data-i18n="source">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/ReleaseScope/blob/main/release_gate.py" data-i18n="ciGate">Inspect the CI release gate ↗</a>
           </div>
         </div>
-        <div class="case-visual">
-          <a href="https://mohamadmirzaei79.github.io/ReleaseScope/" aria-label="Open the ReleaseScope demo"><img src="./releasescope.png" alt="ReleaseScope’s verdict, before-and-after metrics and latency chart" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Checkout API · sample p95</h4><div class="comparison"><span>225 ms <small>Before</small></span><span aria-hidden="true">→</span><span>374 ms <small>After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95">Inspect and export the CI verdict ↗</a></div>
-        </div>
+        <div class="technical-panel"><h4 data-i18n="releaseSample">Checkout API · sample p95</h4><div class="comparison"><span><bdi>225 ms</bdi> <small data-i18n="before">Before</small></span><span aria-hidden="true">→</span><span><bdi>374 ms</bdi> <small data-i18n="after">After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95" data-i18n="releaseScenario">Inspect and export the CI verdict ↗</a></div>
         <ul class="tags" aria-label="ReleaseScope technologies"><li>Python</li><li>FastAPI</li><li>HTTP metrics</li><li>Docker</li></ul>
       </article>
       <article class="case" data-project-group="erp">
+        <a class="case-image" href="https://mohamadmirzaei79.github.io/LedgerGate/"><img src="./ledgergate.png" alt="LedgerGate purchase review docket" data-i18n-alt="ledgerImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
-          <p class="eyebrow">ERPNext purchasing</p>
-          <h3>LedgerGate</h3>
-          <p>Review spending before an ERPNext purchase order is submitted. Filter the docket to see how much spend awaits approval in each currency. The Frappe app also includes a company-specific report.</p>
+          <p class="eyebrow" data-i18n="ledgerKicker">ERPNext purchasing</p>
+          <h3 lang="en">LedgerGate</h3>
+          <p data-i18n="ledgerIntro">Review spending before an ERPNext purchase order is submitted. Filter the docket to see how much spend awaits approval in each currency. The Frappe app also includes a company-specific report.</p>
           <details class="case-details">
-            <summary>Read the architecture</summary>
+            <summary data-i18n="architecture">Read the architecture</summary>
             <dl class="breakdown">
-            <div><dt>Frappe Desk</dt><dd>On ERPNext 16, a searchable order register leads to a dedicated review page with line items and decision history.</dd></div>
-            <div><dt>Spend controls</dt><dd>Company settings define the approval limit. A Purchase Order hook checks for a valid approval at submission.</dd></div>
-            <div><dt>Audit trail</dt><dd>A custom DocType records reviewer decisions and notes. Editing reviewed order details requires a new approval.</dd></div>
+            <div><dt lang="en">Frappe Desk</dt><dd data-i18n="frappeDeskNote">On ERPNext 16, a searchable order register leads to a dedicated review page with line items and decision history.</dd></div>
+            <div><dt data-i18n="spendControls">Spend controls</dt><dd data-i18n="spendControlsNote">Company settings define the approval limit. A Purchase Order hook checks for a valid approval at submission.</dd></div>
+            <div><dt data-i18n="auditTrail">Audit trail</dt><dd data-i18n="auditTrailNote">A custom DocType records reviewer decisions and notes. Editing reviewed order details requires a new approval.</dd></div>
             </dl>
           </details>
           <div class="actions">
-            <a class="button primary" href="https://mohamadmirzaei79.github.io/LedgerGate/">Live demo ↗</a>
-            <a class="button" href="https://github.com/mohamadmirzaei79/LedgerGate">Source code ↗</a>
-            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/LedgerGate/tree/main/ledger_gate/ledger_gate/report/purchase_review_queue">Inspect the Frappe report ↗</a>
+            <a class="button primary" href="https://mohamadmirzaei79.github.io/LedgerGate/" data-i18n="demo">Live demo ↗</a>
+            <a class="button" href="https://github.com/mohamadmirzaei79/LedgerGate" data-i18n="source">Source code ↗</a>
+            <a class="evidence-link" href="https://github.com/mohamadmirzaei79/LedgerGate/tree/main/ledger_gate/ledger_gate/report/purchase_review_queue" data-i18n="frappeReport">Inspect the Frappe report ↗</a>
           </div>
         </div>
-        <div class="case-visual">
-          <a href="https://mohamadmirzaei79.github.io/LedgerGate/" aria-label="Open the LedgerGate demo"><img src="./ledgergate.png" alt="Stitch design preview of the LedgerGate purchase docket" width="1440" height="930" loading="lazy"></a>
-          <div class="technical-panel"><h4>Purchase approval · sample workflow</h4><ol class="pipeline"><li>Inspect the order</li><li>Record a decision</li><li>Check the audit log</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/LedgerGate/?view=log">Explore and export the decision log ↗</a></div>
-        </div>
+        <div class="technical-panel"><h4 data-i18n="purchaseWorkflow">Purchase approval · sample workflow</h4><ol class="pipeline"><li data-i18n="inspectOrder">Inspect the order</li><li data-i18n="recordDecision">Record a decision</li><li data-i18n="checkAudit">Check the audit log</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/LedgerGate/?view=log" data-i18n="ledgerScenario">Explore and export the decision log ↗</a></div>
         <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v16</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
       </article>
       </div>
-      <p class="archive-work">Earlier work in C# · <a href="https://github.com/mohamadmirzaei79/CodeStar">CodeStar positional text search ↗</a></p>
+      <p class="archive-work"><span data-i18n="archive">Earlier work in C#</span> · <a href="https://github.com/mohamadmirzaei79/CodeStar" data-i18n="codeStar">CodeStar positional text search ↗</a></p>
     </div>
   </section>
   <section class="band experience" id="experience">
     <div class="wrap">
-      <div class="section-head"><h2>Experience</h2><p>Professional work in backend engineering and service operations.</p></div>
+      <div class="section-head"><p class="eyebrow" data-i18n="career">CAREER</p><h2 data-i18n="experience">Experience</h2><p data-i18n="experienceIntro">Professional work in backend engineering and service operations.</p></div>
       <ol class="timeline">
-        <li><div class="timeline-date">Nov 2024 – Present</div><article><h3>Python Backend Developer</h3><p class="company">Sobhan Tech</p><ul><li>Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li>Contribute React and Next.js dashboards for administering chatbot applications.</li><li>Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
-        <li><div class="timeline-date">2022 – 2024</div><article><h3>DevOps Engineer</h3><p class="company">Mohaymen ICT Co.</p><ul><li>Containerized services and supported their migration to Linux environments.</li><li>Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li>Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
+        <li><div class="timeline-date" data-i18n="sobhanDates">Nov 2024 – Present</div><article><h3 data-i18n="pythonRole">Python Backend Developer</h3><p class="company" data-i18n="sobhan">Sobhan Tech</p><ul><li data-i18n="sobhanSearch">Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li data-i18n="sobhanDashboards">Contribute React and Next.js dashboards for administering chatbot applications.</li><li data-i18n="sobhanReleases">Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
+        <li><div class="timeline-date" data-i18n="mohaymenDates">2022 – 2024</div><article><h3 data-i18n="devopsRole">DevOps Engineer</h3><p class="company" data-i18n="mohaymen">Mohaymen ICT Co.</p><ul><li data-i18n="mohaymenLinux">Containerized services and supported their migration to Linux environments.</li><li data-i18n="mohaymenGitops">Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li data-i18n="mohaymenMonitoring">Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
       </ol>
-      <p class="archive-work"><strong>Education</strong> · B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</p>
+      <p class="archive-work"><strong data-i18n="education">Education</strong> · <span data-i18n="educationNote">B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</span></p>
     </div>
   </section>
   <section class="band lab" id="observability-evidence">
     <div class="wrap">
       <span class="anchor" id="telemetry"></span>
-      <div class="section-head"><h2>Observability lab</h2><p>Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
+      <div class="section-head"><p class="eyebrow" data-i18n="labKicker">INTERACTIVE TELEMETRY</p><h2 data-i18n="labTitle">Observability lab</h2><p data-i18n="labIntro">Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
       <div class="lab-frame">
-        <div class="lab-head"><div><p class="eyebrow">Simulated request data</p><h3>Latency &amp; throughput profile</h3></div><label for="metric">Metric <select id="metric"><option value="p99">p99 latency</option><option value="rps">Throughput</option><option value="errors">HTTP 5xx rate</option></select></label></div>
-        <div class="lab-selection" role="group" aria-label="Traffic scenario">
-          <button type="button" data-scenario="steady" aria-pressed="true">Steady state</button>
-          <button type="button" data-scenario="eviction" aria-pressed="false">Cache eviction surge</button>
-          <button type="button" data-scenario="canary" aria-pressed="false">Canary rollout</button>
+        <div class="lab-head"><div><p class="eyebrow" data-i18n="labData">Simulated request data</p><h3 data-i18n="labProfile">Latency &amp; throughput profile</h3></div><label for="metric"><span data-i18n="metric">Metric</span> <select id="metric"><option value="p99" data-i18n="p99">p99 latency</option><option value="rps" data-i18n="rps">Throughput</option><option value="errors" data-i18n="errors">HTTP 5xx rate</option></select></label></div>
+        <div class="lab-selection" role="group" aria-label="Traffic scenario" data-i18n-label="trafficScenario">
+          <button class="chip" type="button" data-scenario="steady" aria-pressed="true" data-i18n="steady">Steady state</button>
+          <button class="chip" type="button" data-scenario="eviction" aria-pressed="false" data-i18n="eviction">Cache eviction surge</button>
+          <button class="chip" type="button" data-scenario="canary" aria-pressed="false" data-i18n="canary">Canary rollout</button>
         </div>
         <dl class="lab-metrics" id="lab-metrics" aria-live="polite"></dl>
-        <div id="lab-chart"><p>Loading sample request data…</p></div>
+        <div id="lab-chart"><p data-i18n="loadingLab">Loading sample request data…</p></div>
         <p id="lab-note" class="lab-note"></p>
-        <details id="lab-details"><summary>Inspect the underlying samples</summary><div class="table-scroll"><table><thead><tr><th scope="col">Time</th><th scope="col">Requests</th><th scope="col">p99 latency</th><th scope="col">Throughput</th><th scope="col">HTTP 5xx</th></tr></thead><tbody id="lab-rows"></tbody></table></div></details>
+        <details id="lab-details"><summary data-i18n="labDetails">Inspect the underlying samples</summary><div class="table-scroll"><table><thead><tr><th scope="col" data-i18n="time">Time</th><th scope="col" data-i18n="requests">Requests</th><th scope="col" data-i18n="p99">p99 latency</th><th scope="col" data-i18n="rps">Throughput</th><th scope="col">HTTP 5xx</th></tr></thead><tbody id="lab-rows"></tbody></table></div></details>
       </div>
     </div>
   </section>
   <section class="band" id="engineering-toolkit">
     <div class="wrap">
       <span class="anchor" id="stack"></span>
-      <div class="section-head"><h2>Engineering toolkit</h2><p>Languages, frameworks and tools across the application lifecycle.</p></div>
+      <div class="section-head"><p class="eyebrow" data-i18n="toolkitKicker">ENGINEERING LIFECYCLE</p><h2 data-i18n="toolkitTitle">From APIs to Kubernetes.</h2><p data-i18n="toolkitIntro">Languages, frameworks and tools across the application lifecycle.</p></div>
       <div class="toolkit">
-        <article><span class="domain-icon" aria-hidden="true">{ }</span><h3>Backend &amp; application development</h3><p>Build APIs, conversational interfaces and administration dashboards.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Django REST Framework</li><li>Node.js</li><li>React</li><li>Next.js</li></ul></article>
-        <article><span class="domain-icon" aria-hidden="true">▦</span><h3>Infrastructure &amp; orchestration</h3><p>Package services and deploy them through repeatable CI/CD and GitOps workflows.</p><ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>GitLab CI/CD</li></ul></article>
-        <article><span class="domain-icon" aria-hidden="true">⋯</span><h3>Data &amp; applied AI</h3><p>Model application data and build retrieval-augmented assistants.</p><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>Qdrant</li><li>LangChain</li><li>Chainlit</li><li>RAG</li></ul></article>
-        <article><span class="domain-icon" aria-hidden="true">∿</span><h3>Observability &amp; reliability</h3><p>Monitor service health and verify behavior across unit, integration and end-to-end tests.</p><ul class="tags"><li>Prometheus</li><li>Grafana</li><li>Integration testing</li><li>End-to-end testing</li></ul></article>
+        <article><span class="domain-icon" aria-hidden="true">{ }</span><h3 data-i18n="appDevelopment">Backend &amp; application development</h3><p data-i18n="appDevelopmentNote">Build APIs, conversational interfaces and administration dashboards.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Django REST Framework</li><li>Node.js</li><li>React</li><li>Next.js</li></ul></article>
+        <article><span class="domain-icon" aria-hidden="true">▦</span><h3 data-i18n="infrastructure">Infrastructure &amp; orchestration</h3><p data-i18n="infrastructureNote">Package services and deploy them through repeatable CI/CD and GitOps workflows.</p><ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>GitLab CI/CD</li></ul></article>
+        <article><span class="domain-icon" aria-hidden="true">⋯</span><h3 data-i18n="appliedAI">Data &amp; applied AI</h3><p data-i18n="appliedAINote">Model application data and build retrieval-augmented assistants.</p><ul class="tags"><li>PostgreSQL</li><li>MongoDB</li><li>Qdrant</li><li>LangChain</li><li>Chainlit</li><li>RAG</li></ul></article>
+        <article><span class="domain-icon" aria-hidden="true">∿</span><h3 data-i18n="observability">Observability &amp; reliability</h3><p data-i18n="observabilityNote">Monitor service health and verify behavior across unit, integration and end-to-end tests.</p><ul class="tags"><li>Prometheus</li><li>Grafana</li><li data-i18n="integrationTesting">Integration testing</li><li data-i18n="endToEndTesting">End-to-end testing</li></ul></article>
       </div>
     </div>
   </section>
-  <section class="band" id="contact">
-    <div class="wrap contact-card">
-      <div><h2>Get in touch</h2><p>I’m based in Isfahan (UTC+03:30) and open to remote Python backend and platform engineering roles, including contract work.</p><div class="actions"><a class="button primary" href="mailto:mirzaeim.mo@gmail.com">Email me ↗</a><a class="button" href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">Connect on LinkedIn ↗</a></div></div>
-      <dl class="contact-links">
-        <div><dt>Email</dt><dd><a href="mailto:mirzaeim.mo@gmail.com">mirzaeim.mo@gmail.com</a></dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/mohamadmirzaei79">@mohamadmirzaei79</a></dd></div>
-        <div><dt>Telegram</dt><dd><a href="https://t.me/mh_7x9">@mh_7x9</a></dd></div>
-      </dl>
-    </div>
-  </section>
 </main>
-<footer class="wrap footer"><span>Mohamad Mirzaei</span><a href="#top">Back to top ↑</a></footer>
+<footer class="band" id="contact">
+    <div class="wrap contact-card">
+      <div class="section-head">
+        <p class="eyebrow" data-i18n="contactKicker">OPEN FOR REMOTE ROLES</p>
+        <h2 data-i18n="contactTitle">Let’s ship your next system.</h2>
+        <p data-i18n="contactNote">I’m based in Isfahan and open to remote Python backend and platform engineering roles, including contract work.</p>
+      </div>
+      <div class="contact-actions">
+        <div class="actions">
+          <button class="button lime" id="copy-email" type="button" data-i18n="copyEmail" hidden>Copy email</button>
+          <a class="button" href="https://github.com/mohamadmirzaei79">GitHub ↗</a>
+          <a class="button" href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">LinkedIn ↗</a>
+          <a class="button" href="https://t.me/mh_7x9">Telegram ↗</a>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <div class="footer-line">
+        <span data-i18n="name">Mohamad Mirzaei</span>
+        <a id="email-address" href="mailto:mirzaeim.mo@gmail.com" lang="en" dir="ltr">mirzaeim.mo@gmail.com</a>
+        <a href="#top" data-i18n="backTop">Back to top ↑</a>
+      </div>
+    </div>
+</footer>
 </body>
 </html>
