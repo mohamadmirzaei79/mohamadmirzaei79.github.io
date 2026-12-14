@@ -67,7 +67,8 @@ for (const study of cases) {
   study.replaceChildren(heading, windowContent);
 }
 
-const screens = [...document.querySelectorAll("[data-screen]")];
+const screenSelector = "main > [data-screen]";
+const screens = [...document.querySelectorAll(screenSelector)];
 const home = document.getElementById("home");
 const work = document.getElementById("case-studies");
 const workIndex = document.querySelector(".work-index");
@@ -77,10 +78,9 @@ const allowMotion = matchMedia("(prefers-reduced-motion: no-preference)");
 let previousView;
 function showScreen(focusHeading = false) {
   const target = document.getElementById(location.hash.slice(1));
-  const screen = target?.closest("[data-screen]") ?? home;
+  const screen = target?.closest(screenSelector) ?? home;
   const study = target?.closest(".case");
   for (const section of screens) section.hidden = section !== screen;
-  document.body.dataset.screen = screen.id;
   workIndex.hidden = Boolean(study);
   workDetails.hidden = !study;
   for (const article of cases) article.hidden = article !== study;
