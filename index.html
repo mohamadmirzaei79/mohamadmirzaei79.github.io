@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b0f14">
+  <meta name="theme-color" content="#0b1012">
   <meta name="description" content="Mohamad Mirzaei, Python backend and DevOps engineer. Based in Isfahan and open to remote work. Explore tested Python services, Kubernetes operations and ERPNext applications.">
   <meta property="og:title" content="Mohamad Mirzaei | Python Backend &amp; DevOps Engineer">
   <meta property="og:description" content="Python services, Kubernetes operations and ERPNext workflows. Try a demo, read the tests or get in touch about remote roles.">
@@ -14,27 +14,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="./modern.css?v=neon-studio">
-  <script src="./fa.js?v=neon-studio" defer></script>
-  <script src="./studio.js?v=neon-studio" defer></script>
+  <link rel="stylesheet" href="./modern.css?v=portfolio-index">
+  <script src="./fa.js?v=portfolio-index" defer></script>
+  <script src="./studio.js?v=portfolio-index" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top" dir="ltr">mirzaei.dev</a>
+    <a class="wordmark" href="#top" dir="ltr"><img src="./mark.svg" width="29" height="29" alt=""><span>mirzaei.dev</span></a>
     <button class="menu button" type="button" aria-controls="navigation" aria-expanded="false" data-i18n="menu" hidden>Menu</button>
     <nav id="navigation" aria-label="Main navigation" data-i18n-label="navigation">
-      <a href="#case-studies" data-i18n="systems">Systems</a>
-      <a href="#engineering-toolkit" data-i18n="toolkit">Capabilities</a>
-      <a href="#observability-evidence" data-i18n="labNav">Latency lab</a>
-      <a href="#experience" data-i18n="experience">Experience</a>
-      <a href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a>
+      <a href="#case-studies"><span class="nav-index" aria-hidden="true">01</span><span data-i18n="systems">Work</span></a>
+      <a href="#observability-evidence"><span class="nav-index" aria-hidden="true">02</span><span data-i18n="labNav">Lab</span></a>
+      <a href="#experience"><span class="nav-index" aria-hidden="true">03</span><span data-i18n="experience">Experience</span></a>
+      <a href="#engineering-toolkit"><span class="nav-index" aria-hidden="true">04</span><span data-i18n="toolkit">Toolkit</span></a>
     </nav>
     <div class="header-actions">
       <button class="language button" type="button" lang="fa" hidden>فارسی</button>
       <button class="theme button" type="button" aria-label="Light theme" data-i18n-label="lightTheme" aria-pressed="false" hidden>◐</button>
-      <a class="button primary" href="#contact" data-i18n="hire">Hire</a>
+      <a class="button primary" href="#contact" data-i18n="hire">Contact</a>
     </div>
   </div>
 </header>
@@ -42,37 +41,56 @@
   <section class="hero" aria-labelledby="intro">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow availability"><span aria-hidden="true">⚡</span><span data-i18n="availability">UTC+03:30 · Available for remote work</span></p>
-        <h1 id="intro" data-i18n="heroTitle">High-throughput backends, AI &amp; resilient cloud.</h1>
-        <p class="lede" data-i18n="heroBio">I’m Mohamad Mirzaei, a Python backend and DevOps engineer. I build APIs, AI assistants that cite their sources, and the infrastructure that keeps them running.</p>
+        <p class="eyebrow availability"><span class="status-dot" aria-hidden="true"></span><span data-i18n="availability">Available for remote work</span></p>
+        <h1 id="intro"><span data-i18n="firstName">Mohamad</span> <span class="last-name" data-i18n="lastName">Mirzaei.</span></h1>
+        <p class="hero-role" data-i18n="role">Python Backend &amp; DevOps Engineer</p>
+        <p class="lede" data-i18n="heroBio">I build Python services that explain their answers, and delivery pipelines that make releases easy to verify.</p>
         <div class="actions hero-actions">
-          <a class="button primary" href="#contact" data-i18n="hireRemote">Hire remote ↗</a>
-          <a class="button" href="#case-studies" data-i18n="explore">Explore systems ↓</a>
+          <a class="button lime" href="#case-studies" data-i18n="explore">Explore my work ↓</a>
+          <a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a>
         </div>
-        <dl class="quick-specs">
-          <div><dt data-i18n="backend">Backend</dt><dd lang="en" dir="ltr">Python · FastAPI · Django</dd></div>
-          <div><dt data-i18n="delivery">Delivery</dt><dd lang="en" dir="ltr">Kubernetes · Helm · Argo CD</dd></div>
-          <div><dt data-i18n="monitoring">Monitoring</dt><dd lang="en" dir="ltr">Prometheus · Grafana</dd></div>
-        </dl>
       </div>
-      <figure class="identity-panel">
-        <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei" data-i18n-alt="name" fetchpriority="high">
-        <figcaption>
-          <strong data-i18n="name">Mohamad Mirzaei</strong>
-          <span class="location" data-i18n="location">Isfahan, Iran · UTC+03:30</span>
-          <span class="profile-role" data-i18n="role">Python Backend · DevOps · AI</span>
-        </figcaption>
-      </figure>
+      <div class="hero-aside">
+        <figure class="identity-panel">
+          <div class="profile-image">
+            <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei" data-i18n-alt="name" fetchpriority="high">
+          </div>
+          <figcaption><span data-i18n="location">Isfahan, Iran</span><bdi>UTC+03:30</bdi></figcaption>
+        </figure>
+        <a class="lab-teaser" href="?scenario=canary&amp;metric=p99#observability-evidence">
+          <svg viewBox="0 0 70 32" width="62" height="30" aria-hidden="true"><path d="M1 28h68M33 3v25" fill="none" stroke="currentColor" opacity=".3"/><path d="m1 24 8-2 8 2 8-3 8 1 8-13 8 2 8-7 6 4 6-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span><span class="eyebrow" data-i18n="labTeaserLabel">INTERACTIVE · SAMPLE DATA</span><strong data-i18n="labTeaser">Try a canary rollout</strong></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
   </section>
   <section class="band" id="case-studies">
     <div class="wrap">
       <span class="anchor" id="work"></span>
       <div class="section-head">
-        <p class="eyebrow" data-i18n="workKicker">SELECTED SYSTEMS</p>
-        <h2 data-i18n="workTitle">Built for scale &amp; reliability.</h2>
+        <p class="eyebrow"><bdi aria-hidden="true">01 /</bdi> <span data-i18n="workKicker">SELECTED SYSTEMS</span></p>
+        <h2 data-i18n="workTitle">Find the work that fits.</h2>
         <p data-i18n="workIntro">Try four working demos with sample data and follow the decisions back to the code.</p>
       </div>
+      <ul class="role-paths" aria-label="Browse work by role" data-i18n-label="paths">
+        <li><a class="role-path" href="?projects=backend#projects" data-project-path="backend">
+          <span class="path-icon" aria-hidden="true">{ }</span>
+          <span class="path-copy"><strong data-i18n="backendPath">Backend &amp; APIs</strong><span data-i18n="backendPathNote">Python interfaces and reliable writes</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="role-path" href="?projects=erp#projects" data-project-path="erp">
+          <span class="path-icon" aria-hidden="true">✳</span>
+          <span class="path-copy"><strong data-i18n="aiErp">AI &amp; ERP</strong><span data-i18n="erpPathNote">Cited answers and approvals</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a></li>
+        <li><a class="role-path" href="?projects=reliability#projects" data-project-path="reliability">
+          <span class="path-icon" aria-hidden="true">∿</span>
+          <span class="path-copy"><strong data-i18n="reliabilityPath">DevOps &amp; reliability</strong><span data-i18n="reliabilityPathNote">Incident response and release checks</span></span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </a></li>
+      </ul>
+      <h3 id="projects" class="project-index-title" data-i18n="projectIndex">Project index</h3>
       <div class="project-controls" id="project-controls" hidden>
         <div class="project-filter" role="group" aria-label="Filter projects" data-i18n-label="filterProjects">
           <button type="button" class="chip" data-project-filter="all" aria-pressed="true" data-i18n="all">All</button>
@@ -84,8 +102,8 @@
       </div>
       <div class="project-grid">
       <article class="case lead-case" data-project-group="erp backend">
-        <a class="case-image" href="https://mohamadmirzaei79.github.io/SupplyNote/"><img src="./inventory-evidence.png" alt="AX-240 inventory projection showing the receipt that closes a stock shortage" data-i18n-alt="supplyImage" width="1200" height="570" loading="lazy"></a>
         <div class="case-copy">
+          <p class="feature-label" data-i18n="featured">FEATURED CASE STUDY</p>
           <p class="eyebrow" data-i18n="supplyKicker">AI tools &amp; ERP integration</p>
           <h3 lang="en">SupplyNote</h3>
           <p data-i18n="supplyIntro">A sales order takes projected stock from 42 units to −18. Ask the assistant which receipt closes the gap, then inspect the cited ERP records in its tool response. A Python MCP adapter exposes the same lookup to other apps.</p>
@@ -102,9 +120,12 @@
             <a class="button" href="https://github.com/mohamadmirzaei79/SupplyNote" data-i18n="source">Source code ↗</a>
             <a class="evidence-link" href="https://github.com/mohamadmirzaei79/SupplyNote/blob/main/mcp_inventory.py" data-i18n="mcpAdapter">Read the Python MCP adapter ↗</a>
           </div>
+          <ul class="tags" aria-label="SupplyNote technologies"><li>Python MCP SDK</li><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
         </div>
-        <div class="technical-panel"><h4 data-i18n="questionToEvidence">Question to evidence</h4><ol class="pipeline"><li data-i18n="buyerQuestion">Buyer question</li><li data-i18n="intentClassifier">Intent classifier</li><li data-i18n="erpProjection">ERP projection</li><li data-i18n="citedAnswer">Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant" data-i18n="supplyScenario">Ask a question and inspect its tool response ↗</a></div>
-        <ul class="tags" aria-label="SupplyNote technologies"><li>Python MCP SDK</li><li>ERPNext 16</li><li>Qdrant</li><li>Pipecat</li><li>Langfuse</li><li>Prometheus</li></ul>
+        <div class="case-evidence">
+          <a class="case-image" href="https://mohamadmirzaei79.github.io/SupplyNote/"><img src="./inventory-evidence.png" alt="AX-240 inventory projection showing the receipt that closes a stock shortage" data-i18n-alt="supplyImage" width="1200" height="570" loading="lazy"></a>
+          <div class="technical-panel"><h4 data-i18n="questionToEvidence">Question to evidence</h4><ol class="pipeline"><li data-i18n="buyerQuestion">Buyer question</li><li data-i18n="intentClassifier">Intent classifier</li><li data-i18n="erpProjection">ERP projection</li><li data-i18n="citedAnswer">Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant" data-i18n="supplyScenario">Ask a question and inspect its tool response ↗</a></div>
+        </div>
       </article>
       <article class="case" data-project-group="reliability backend">
         <a class="case-image" href="https://mohamadmirzaei79.github.io/RelayDesk/"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" data-i18n-alt="relayImage" width="1440" height="930" loading="lazy"></a>
@@ -179,20 +200,10 @@
       <p class="archive-work"><span data-i18n="archive">Earlier work in C#</span> · <a href="https://github.com/mohamadmirzaei79/CodeStar" data-i18n="codeStar">CodeStar positional text search ↗</a></p>
     </div>
   </section>
-  <section class="band experience" id="experience">
-    <div class="wrap">
-      <div class="section-head"><p class="eyebrow" data-i18n="career">CAREER</p><h2 data-i18n="experience">Experience</h2><p data-i18n="experienceIntro">Professional work in backend engineering and service operations.</p></div>
-      <ol class="timeline">
-        <li><div class="timeline-date" data-i18n="sobhanDates">Nov 2024 – Present</div><article><h3 data-i18n="pythonRole">Python Backend Developer</h3><p class="company" data-i18n="sobhan">Sobhan Tech</p><ul><li data-i18n="sobhanSearch">Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li data-i18n="sobhanDashboards">Contribute React and Next.js dashboards for administering chatbot applications.</li><li data-i18n="sobhanReleases">Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
-        <li><div class="timeline-date" data-i18n="mohaymenDates">2022 – 2024</div><article><h3 data-i18n="devopsRole">DevOps Engineer</h3><p class="company" data-i18n="mohaymen">Mohaymen ICT Co.</p><ul><li data-i18n="mohaymenLinux">Containerized services and supported their migration to Linux environments.</li><li data-i18n="mohaymenGitops">Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li data-i18n="mohaymenMonitoring">Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
-      </ol>
-      <p class="archive-work"><strong data-i18n="education">Education</strong> · <span data-i18n="educationNote">B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</span></p>
-    </div>
-  </section>
   <section class="band lab" id="observability-evidence">
     <div class="wrap">
       <span class="anchor" id="telemetry"></span>
-      <div class="section-head"><p class="eyebrow" data-i18n="labKicker">INTERACTIVE TELEMETRY</p><h2 data-i18n="labTitle">Observability lab</h2><p data-i18n="labIntro">Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
+      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">02 /</bdi> <span data-i18n="labKicker">INTERACTIVE TELEMETRY</span></p><h2 data-i18n="labTitle">Observability lab</h2><p data-i18n="labIntro">Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
       <div class="lab-frame">
         <div class="lab-head"><div><p class="eyebrow" data-i18n="labData">Simulated request data</p><h3 data-i18n="labProfile">Latency &amp; throughput profile</h3></div><label for="metric"><span data-i18n="metric">Metric</span> <select id="metric"><option value="p99" data-i18n="p99">p99 latency</option><option value="rps" data-i18n="rps">Throughput</option><option value="errors" data-i18n="errors">HTTP 5xx rate</option></select></label></div>
         <div class="lab-selection" role="group" aria-label="Traffic scenario" data-i18n-label="trafficScenario">
@@ -207,10 +218,22 @@
       </div>
     </div>
   </section>
+  <section class="band experience" id="experience">
+    <div class="wrap experience-layout">
+      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">03 /</bdi> <span data-i18n="career">CAREER</span></p><h2 data-i18n="experience">Experience</h2><p data-i18n="experienceIntro">Professional work in backend engineering and service operations.</p><a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a></div>
+      <div>
+        <ol class="timeline">
+          <li><div class="timeline-date" data-i18n="sobhanDates">Nov 2024 – Present</div><article><h3 data-i18n="pythonRole">Python Backend Developer</h3><p class="company" data-i18n="sobhan">Sobhan Tech</p><ul><li data-i18n="sobhanSearch">Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li data-i18n="sobhanDashboards">Contribute React and Next.js dashboards for administering chatbot applications.</li><li data-i18n="sobhanReleases">Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
+          <li><div class="timeline-date" data-i18n="mohaymenDates">2022 – 2024</div><article><h3 data-i18n="devopsRole">DevOps Engineer</h3><p class="company" data-i18n="mohaymen">Mohaymen ICT Co.</p><ul><li data-i18n="mohaymenLinux">Containerized services and supported their migration to Linux environments.</li><li data-i18n="mohaymenGitops">Introduced GitOps practices with GitLab and Argo CD and maintained deployment pipelines.</li><li data-i18n="mohaymenMonitoring">Monitored workloads with Prometheus and Grafana and investigated incidents alongside application teams.</li></ul></article></li>
+        </ol>
+        <p class="archive-work"><strong data-i18n="education">Education</strong> · <span data-i18n="educationNote">B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</span></p>
+      </div>
+    </div>
+  </section>
   <section class="band" id="engineering-toolkit">
     <div class="wrap">
       <span class="anchor" id="stack"></span>
-      <div class="section-head"><p class="eyebrow" data-i18n="toolkitKicker">ENGINEERING LIFECYCLE</p><h2 data-i18n="toolkitTitle">From APIs to Kubernetes.</h2><p data-i18n="toolkitIntro">Languages, frameworks and tools across the application lifecycle.</p></div>
+      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">04 /</bdi> <span data-i18n="toolkitKicker">ENGINEERING LIFECYCLE</span></p><h2 data-i18n="toolkitTitle">From APIs to Kubernetes.</h2><p data-i18n="toolkitIntro">Languages, frameworks and tools across the application lifecycle.</p></div>
       <div class="toolkit">
         <article><span class="domain-icon" aria-hidden="true">{ }</span><h3 data-i18n="appDevelopment">Backend &amp; application development</h3><p data-i18n="appDevelopmentNote">Build APIs, conversational interfaces and administration dashboards.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Django REST Framework</li><li>Node.js</li><li>React</li><li>Next.js</li></ul></article>
         <article><span class="domain-icon" aria-hidden="true">▦</span><h3 data-i18n="infrastructure">Infrastructure &amp; orchestration</h3><p data-i18n="infrastructureNote">Package services and deploy them through repeatable CI/CD and GitOps workflows.</p><ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>GitLab CI/CD</li></ul></article>

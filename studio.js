@@ -3,7 +3,7 @@ function setTheme(value) {
   const dark = value === "dark";
   document.documentElement.dataset.theme = value;
   theme.setAttribute("aria-pressed", String(!dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b0f14" : "#f2f7fc";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b1012" : "#f3f7ef";
 }
 let preference = "dark";
 try { if (localStorage.getItem("mm-theme") === "light") preference = "light"; } catch {}
@@ -35,6 +35,26 @@ navigation.addEventListener("click", event => {
   }
 });
 
+const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
+let currentLink;
+function highlightSection() {
+  const marker = innerHeight * 0.4;
+  const current = sectionLinks.find(({section}) => {
+    const {top, bottom} = section.getBoundingClientRect();
+    return top <= marker && bottom > marker;
+  })?.link;
+  if (current === currentLink) return;
+  currentLink?.removeAttribute("aria-current");
+  current?.setAttribute("aria-current", "location");
+  currentLink = current;
+}
+addEventListener("scroll", highlightSection, {passive:true});
+addEventListener("resize", highlightSection);
+highlightSection();
+
 const languageToggle = document.querySelector(".language");
 const translations = [];
 for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"], ["i18n-alt", "alt"]]) {
@@ -50,8 +70,11 @@ let language = "en";
 const text = (key, fallback) => language === "fa" ? (persian[key] ?? fallback) : fallback;
 
 const projectFilters = [...document.querySelectorAll("[data-project-filter]")];
+const projectPaths = [...document.querySelectorAll("[data-project-path]")];
+const projectGrid = document.querySelector(".project-grid");
 const projectCards = [...document.querySelectorAll("[data-project-group]")];
-const preset = new URL(location.href).searchParams.get("projects");
+const pageParameters = new URL(location.href).searchParams;
+const preset = pageParameters.get("projects");
 let projectGroup = projectFilters.some(button => button.dataset.projectFilter === preset) ? preset : "all";
 function filterProjects() {
   let visible = 0;
@@ -59,7 +82,12 @@ function filterProjects() {
     card.hidden = projectGroup !== "all" && !card.dataset.projectGroup.split(" ").includes(projectGroup);
     if (!card.hidden) visible++;
   }
+  projectGrid.toggleAttribute("data-filtered", projectGroup !== "all");
   for (const button of projectFilters) button.setAttribute("aria-pressed", String(button.dataset.projectFilter === projectGroup));
+  for (const path of projectPaths) {
+    if (path.dataset.projectPath === projectGroup) path.setAttribute("aria-current", "true");
+    else path.removeAttribute("aria-current");
+  }
   document.getElementById("project-count").textContent = text("projectCount", "{visible} of {total} projects")
     .replace("{visible}", visible.toLocaleString(language))
     .replace("{total}", projectCards.length.toLocaleString(language));
@@ -98,7 +126,10 @@ const chartHost = document.getElementById("lab-chart");
 const cards = document.getElementById("lab-metrics");
 const select = document.getElementById("metric");
 const buttons = [...document.querySelectorAll("[data-scenario]")];
-let active = "steady";
+const scenarioPreset = pageParameters.get("scenario");
+const metricPreset = pageParameters.get("metric");
+let active = buttons.some(button => button.dataset.scenario === scenarioPreset) ? scenarioPreset : "steady";
+if (Object.hasOwn(metricOptions, metricPreset)) select.value = metricPreset;
 let scenarios;
 let labFailed = false;
 const number = new Intl.NumberFormat("en-US");
@@ -136,10 +167,18 @@ function drawChart(buckets, key) {
 
 function render() {
   const {buckets,baseline,comparison,note} = scenarios[active];
-  cards.innerHTML = Object.entries(metricOptions).map(([key, {label}]) =>
-    '<div><dt>' + text(key, label) + '</dt><dd><bdi>' + show(key, comparison[key]) +
-    '</bdi></dd><small>' + text("before", "Before") + ' <bdi>' + show(key, baseline[key]) + '</bdi></small></div>'
-  ).join("");
+  const signed = new Intl.NumberFormat(language, {signDisplay:"exceptZero", maximumFractionDigits:2});
+  cards.innerHTML = Object.entries(metricOptions).map(([key, {label, unit, format}]) => {
+    const difference = comparison[key] - baseline[key];
+    const change = Number(format(difference));
+    const changeUnit = key === "errors" ? text("percentagePoints", " pp") : " " + unit;
+    const worse = key === "rps" ? change < 0 : change > 0;
+    const trend = change === 0 ? "flat" : worse ? "worse" : "better";
+    return '<div><dt>' + text(key, label) + '</dt><dd><bdi class="metric-value">' + show(key, comparison[key]) +
+      '</bdi><span class="metric-change" data-trend="' + trend + '"><span class="visually-hidden">' +
+      text("changeFromBaseline", "Change from baseline:") + ' </span><bdi>' + signed.format(change) + changeUnit +
+      '</bdi></span><small>' + text("before", "Before") + ' <bdi>' + show(key, baseline[key]) + '</bdi></small></dd></div>';
+  }).join("");
   chartHost.innerHTML = drawChart(buckets, select.value);
   document.getElementById("lab-note").textContent = text(active + "Note", note);
   document.getElementById("lab-rows").innerHTML = buckets.map(row =>
@@ -147,6 +186,15 @@ function render() {
     show("p99", row.p99) + '</td><td>' + show("rps", row.rps) + '</td><td>' + show("errors", row.errors) + '</td></tr>'
   ).join("");
   for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.scenario === active));
+}
+
+function updateLab() {
+  const current = new URL(location.href);
+  current.searchParams.set("scenario", active);
+  current.searchParams.set("metric", select.value);
+  current.hash = "observability-evidence";
+  history.replaceState(null, "", current);
+  render();
 }
 
 function showLabError() {
@@ -168,6 +216,7 @@ function setLanguage(value) {
   filterProjects();
   if (scenarios) render();
   if (labFailed) showLabError();
+  highlightSection();
 }
 
 let savedLanguage = "en";
@@ -183,8 +232,11 @@ fetch("./telemetry-data.json?v=stitch2")
   .then(response => { if (!response.ok) throw Error("Sample request failed"); return response.json(); })
   .then(data => {
     scenarios = data;
-    select.addEventListener("change", render);
-    for (const button of buttons) button.addEventListener("click", () => { active = button.dataset.scenario; render(); });
+    select.addEventListener("change", updateLab);
+    for (const button of buttons) button.addEventListener("click", () => {
+      active = button.dataset.scenario;
+      updateLab();
+    });
     render();
   })
   .catch(() => {
