@@ -3,10 +3,10 @@ function setTheme(value) {
   const dark = value === "dark";
   document.documentElement.dataset.theme = value;
   theme.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#090c18" : "#f6f3ec";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#16241f" : "#f7f5ec";
 }
-let preference = "dark";
-try { if (localStorage.getItem("mm-theme") === "light") preference = "light"; } catch {}
+let preference = "light";
+try { if (localStorage.getItem("mm-theme") === "dark") preference = "dark"; } catch {}
 setTheme(preference);
 theme.hidden = false;
 theme.addEventListener("click", () => {
