@@ -2,62 +2,129 @@ const theme = document.querySelector(".theme");
 function setTheme(value) {
   const dark = value === "dark";
   document.documentElement.dataset.theme = value;
-  theme.setAttribute("aria-pressed", String(!dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0b1012" : "#f3f7ef";
+  theme.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#1b2b44" : "#dce7f5";
 }
-let preference = "dark";
-try { if (localStorage.getItem("mm-theme") === "light") preference = "light"; } catch {}
+let preference = "light";
+try { if (localStorage.getItem("mm-desktop-theme") === "dark") preference = "dark"; } catch {}
 setTheme(preference);
 theme.hidden = false;
 theme.addEventListener("click", () => {
   preference = preference === "dark" ? "light" : "dark";
   setTheme(preference);
-  try { localStorage.setItem("mm-theme", preference); } catch {}
+  try { localStorage.setItem("mm-desktop-theme", preference); } catch {}
 });
 
-const menu = document.querySelector(".menu");
-const navigation = document.getElementById("navigation");
-function setMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  navigation.dataset.collapsed = String(!open);
-}
-menu.hidden = false;
-setMenu(false);
-menu.addEventListener("click", () => setMenu(menu.getAttribute("aria-expanded") !== "true"));
-navigation.addEventListener("click", event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
-  setMenu(false);
-  const target = document.getElementById(link.hash.slice(1));
-  if (menu.getClientRects().length && target) {
-    target.tabIndex = -1;
-    target.focus({preventScroll:true});
+const cases = [...document.querySelectorAll(".case")];
+const caseTemplate = document.getElementById("case-window");
+for (const study of cases) {
+  const windowContent = caseTemplate.content.cloneNode(true);
+  const heading = document.createElement("div");
+  heading.className = "screen-heading";
+  const title = study.querySelector("h3");
+  heading.append(title, study.querySelector(".eyebrow"));
+  windowContent.querySelector(".browser-address span").textContent = title.textContent;
+  const panels = [...windowContent.querySelectorAll(".case-panel")];
+  const tabs = [...windowContent.querySelectorAll('[role="tab"]')];
+  panels[0].append(study.querySelector(".case-copy > p"), study.querySelector(".tags"), study.querySelector(".case-image"));
+  panels[1].append(study.querySelector(".breakdown"));
+  panels[2].append(study.querySelector(".technical-panel"));
+  const actions = study.querySelector(".actions");
+  actions.classList.add("case-actions");
+  windowContent.querySelector(".case-window").append(actions);
+
+  function openTab(index) {
+    tabs.forEach((tab, position) => {
+      const selected = position === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[position].hidden = !selected;
+    });
   }
-});
 
-const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')].map(link => ({
-  link,
-  section: document.getElementById(link.hash.slice(1))
-}));
-let currentLink;
-function highlightSection() {
-  const marker = innerHeight * 0.4;
-  const current = sectionLinks.find(({section}) => {
-    const {top, bottom} = section.getBoundingClientRect();
-    return top <= marker && bottom > marker;
-  })?.link;
-  if (current === currentLink) return;
-  currentLink?.removeAttribute("aria-current");
-  current?.setAttribute("aria-current", "location");
-  currentLink = current;
+  tabs.forEach((tab, index) => {
+    tab.id = `${study.id}-tab-${tab.dataset.panel}`;
+    panels[index].id = `${study.id}-panel-${tab.dataset.panel}`;
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    tab.setAttribute("aria-controls", panels[index].id);
+    tab.addEventListener("click", () => openTab(index));
+    tab.addEventListener("keydown", event => {
+      const direction = document.documentElement.dir === "rtl" ? -1 : 1;
+      let next;
+      switch (event.key) {
+        case "ArrowRight": next = (index + direction + tabs.length) % tabs.length; break;
+        case "ArrowLeft": next = (index - direction + tabs.length) % tabs.length; break;
+        case "Home": next = 0; break;
+        case "End": next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      openTab(next);
+      tabs[next].focus();
+    });
+  });
+  openTab(0);
+  study.replaceChildren(heading, windowContent);
 }
-addEventListener("scroll", highlightSection, {passive:true});
-addEventListener("resize", highlightSection);
-highlightSection();
+
+const screens = [...document.querySelectorAll("[data-screen]")];
+const home = document.getElementById("home");
+const avatar = home.querySelector(".avatar-tilt");
+const allowTilt = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+home.addEventListener("pointermove", event => {
+  if (!allowTilt.matches || event.pointerType !== "mouse") return;
+  const box = home.getBoundingClientRect();
+  const horizontal = ((event.clientX - box.left) / box.width - .5) * 2;
+  const vertical = ((event.clientY - box.top) / box.height - .5) * 2;
+  avatar.style.transform = `perspective(550px) rotateY(${horizontal * 12}deg) rotateX(${-vertical * 9}deg)`;
+});
+function resetTilt() { avatar.style.transform = ""; }
+home.addEventListener("pointerleave", resetTilt);
+allowTilt.addEventListener("change", resetTilt);
+const work = document.getElementById("case-studies");
+const workIndex = document.querySelector(".work-index");
+const workDetails = document.querySelector(".project-details");
+const navigation = [...document.querySelectorAll('#navigation a')];
+function showScreen(focusHeading = false) {
+  const target = document.getElementById(location.hash.slice(1));
+  const screen = target?.closest("[data-screen]") ?? home;
+  const study = target?.closest(".case");
+  for (const section of screens) section.hidden = section !== screen;
+  document.body.dataset.screen = screen.id;
+  workIndex.hidden = Boolean(study);
+  workDetails.hidden = !study;
+  for (const article of cases) article.hidden = article !== study;
+  const navHash = screen === home ? "#top" :
+    screen.id === "observability-evidence" ? `#${work.id}` : `#${screen.id}`;
+  for (const link of navigation) {
+    if (link.hash === navHash) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+
+  const innerAnchor = target && target !== screen && target !== study && screen.contains(target);
+  requestAnimationFrame(() => {
+    if (innerAnchor) target.scrollIntoView({behavior:"instant"});
+    else window.scrollTo({top:0, behavior:"instant"});
+    if (focusHeading) {
+      const heading = (innerAnchor ? target : study ?? screen).querySelector("h1, h2, h3") ??
+        screen.querySelector("h1, h2, h3");
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+  });
+}
+addEventListener("hashchange", () => showScreen(true));
+document.querySelector(".skip").addEventListener("click", event => {
+  event.preventDefault();
+  const main = document.getElementById("main");
+  main.tabIndex = -1;
+  main.focus();
+});
 
 const languageToggle = document.querySelector(".language");
+const clock = document.querySelector(".local-clock");
 const translations = [];
-for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"], ["i18n-alt", "alt"]]) {
+for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"], ["i18n-alt", "alt"], ["i18n-placeholder", "placeholder"]]) {
   for (const element of document.querySelectorAll(`[data-${marker}]`)) {
     translations.push({
       element, attribute,
@@ -68,10 +135,16 @@ for (const [marker, attribute] of [["i18n", null], ["i18n-label", "aria-label"],
 }
 let language = "en";
 const text = (key, fallback) => language === "fa" ? (persian[key] ?? fallback) : fallback;
+function updateClock() {
+  const now = new Date();
+  clock.dateTime = now.toISOString();
+  clock.textContent = new Intl.DateTimeFormat(language === "fa" ? "fa-IR" : "en-GB", {
+    timeZone:"Asia/Tehran", weekday:"short", day:"numeric", month:"short",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  }).format(now);
+}
 
 const projectFilters = [...document.querySelectorAll("[data-project-filter]")];
-const projectPaths = [...document.querySelectorAll("[data-project-path]")];
-const projectGrid = document.querySelector(".project-grid");
 const projectCards = [...document.querySelectorAll("[data-project-group]")];
 const pageParameters = new URL(location.href).searchParams;
 const preset = pageParameters.get("projects");
@@ -82,12 +155,7 @@ function filterProjects() {
     card.hidden = projectGroup !== "all" && !card.dataset.projectGroup.split(" ").includes(projectGroup);
     if (!card.hidden) visible++;
   }
-  projectGrid.toggleAttribute("data-filtered", projectGroup !== "all");
   for (const button of projectFilters) button.setAttribute("aria-pressed", String(button.dataset.projectFilter === projectGroup));
-  for (const path of projectPaths) {
-    if (path.dataset.projectPath === projectGroup) path.setAttribute("aria-current", "true");
-    else path.removeAttribute("aria-current");
-  }
   document.getElementById("project-count").textContent = text("projectCount", "{visible} of {total} projects")
     .replace("{visible}", visible.toLocaleString(language))
     .replace("{total}", projectCards.length.toLocaleString(language));
@@ -112,7 +180,7 @@ if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(email.textContent);
       copyStatus.textContent = text("copied", "Email copied.");
     } catch {
-      copyStatus.textContent = text("copyFailed", "Copy unavailable. Use the email link below.");
+      copyStatus.textContent = text("copyFailed", "Copy unavailable. Use the email link.");
     }
   });
 }
@@ -165,6 +233,22 @@ function drawChart(buckets, key) {
     text("windowBoundary", "Window boundary") + '</span><span>+60 min</span></div>';
 }
 
+const contactForm = document.getElementById("contact-form");
+const message = document.getElementById("contact-message");
+contactForm.hidden = false;
+message.addEventListener("input", () => message.setCustomValidity(""));
+contactForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const body = message.value.trim();
+  if (!body) {
+    message.setCustomValidity(text("emptyMessage", "Enter a message first."));
+    message.reportValidity();
+    return;
+  }
+  const subject = text("mailSubject", "Portfolio inquiry");
+  location.href = `${email.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
 function render() {
   const {buckets,baseline,comparison,note} = scenarios[active];
   const signed = new Intl.NumberFormat(language, {signDisplay:"exceptZero", maximumFractionDigits:2});
@@ -216,17 +300,21 @@ function setLanguage(value) {
   filterProjects();
   if (scenarios) render();
   if (labFailed) showLabError();
-  highlightSection();
+  updateClock();
 }
 
 let savedLanguage = "en";
 try { if (localStorage.getItem("mm-language") === "fa") savedLanguage = "fa"; } catch {}
 setLanguage(savedLanguage);
+clock.hidden = false;
+setInterval(updateClock, 15000);
 languageToggle.hidden = false;
 languageToggle.addEventListener("click", () => {
   setLanguage(language === "en" ? "fa" : "en");
   try { localStorage.setItem("mm-language", language); } catch {}
 });
+
+showScreen();
 
 fetch("./telemetry-data.json?v=stitch2")
   .then(response => { if (!response.ok) throw Error("Sample request failed"); return response.json(); })

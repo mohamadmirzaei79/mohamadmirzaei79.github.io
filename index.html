@@ -1,97 +1,76 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1012">
+  <meta name="theme-color" content="#dce7f5">
   <meta name="description" content="Mohamad Mirzaei, Python backend and DevOps engineer. Based in Isfahan and open to remote work. Explore tested Python services, Kubernetes operations and ERPNext applications.">
   <meta property="og:title" content="Mohamad Mirzaei | Python Backend &amp; DevOps Engineer">
   <meta property="og:description" content="Python services, Kubernetes operations and ERPNext workflows. Try a demo, read the tests or get in touch about remote roles.">
   <meta property="og:image" content="https://mohamadmirzaei79.github.io/portrait.png">
   <meta property="og:type" content="website">
   <title>Mohamad Mirzaei | Backend &amp; DevOps Engineer</title>
-  <link rel="icon" href="./mark.svg?v=neon-studio">
+  <link rel="icon" href="./mark.svg?v=desktop">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="./modern.css?v=portfolio-index">
-  <script src="./fa.js?v=portfolio-index" defer></script>
-  <script src="./studio.js?v=portfolio-index" defer></script>
+  <link rel="stylesheet" href="./modern.css?v=desktop">
+  <script src="./fa.js?v=desktop" defer></script>
+  <script src="./studio.js?v=desktop" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="#top" dir="ltr"><img src="./mark.svg" width="29" height="29" alt=""><span>mirzaei.dev</span></a>
-    <button class="menu button" type="button" aria-controls="navigation" aria-expanded="false" data-i18n="menu" hidden>Menu</button>
-    <nav id="navigation" aria-label="Main navigation" data-i18n-label="navigation">
-      <a href="#case-studies"><span class="nav-index" aria-hidden="true">01</span><span data-i18n="systems">Work</span></a>
-      <a href="#observability-evidence"><span class="nav-index" aria-hidden="true">02</span><span data-i18n="labNav">Lab</span></a>
-      <a href="#experience"><span class="nav-index" aria-hidden="true">03</span><span data-i18n="experience">Experience</span></a>
-      <a href="#engineering-toolkit"><span class="nav-index" aria-hidden="true">04</span><span data-i18n="toolkit">Toolkit</span></a>
-    </nav>
+    <div class="navigation-box">
+      <a class="wordmark" href="#top" aria-label="Mohamad Mirzaei, home" data-i18n-label="homeLabel" dir="ltr">m.m</a>
+      <nav id="navigation" aria-label="Main navigation" data-i18n-label="navigation">
+        <a href="#top" aria-current="page"><sup aria-hidden="true">1</sup><span data-i18n="home">Home</span></a>
+        <a href="#about"><sup aria-hidden="true">2</sup><span data-i18n="about">About</span></a>
+        <a href="#case-studies"><sup aria-hidden="true">3</sup><span data-i18n="systems">Works</span></a>
+        <a href="#contact"><sup aria-hidden="true">4</sup><span data-i18n="hire">Contact</span></a>
+      </nav>
+    </div>
     <div class="header-actions">
+      <time class="local-clock" aria-label="Local time in Isfahan" data-i18n-label="localTime" hidden></time>
+      <span class="availability"><span aria-hidden="true" class="status-dot"></span><span data-i18n="availability">Open to remote roles</span></span>
       <button class="language button" type="button" lang="fa" hidden>فارسی</button>
-      <button class="theme button" type="button" aria-label="Light theme" data-i18n-label="lightTheme" aria-pressed="false" hidden>◐</button>
-      <a class="button primary" href="#contact" data-i18n="hire">Contact</a>
+      <button class="theme button" type="button" aria-label="Dark theme" data-i18n-label="darkTheme" aria-pressed="false" hidden>◐</button>
+      <a class="button primary header-contact" href="#contact" data-i18n="contactMe">Contact me ↗</a>
     </div>
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="intro">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow availability"><span class="status-dot" aria-hidden="true"></span><span data-i18n="availability">Available for remote work</span></p>
-        <h1 id="intro"><span data-i18n="firstName">Mohamad</span> <span class="last-name" data-i18n="lastName">Mirzaei.</span></h1>
-        <p class="hero-role" data-i18n="role">Python Backend &amp; DevOps Engineer</p>
-        <p class="lede" data-i18n="heroBio">I build Python services that explain their answers, and delivery pipelines that make releases easy to verify.</p>
-        <div class="actions hero-actions">
-          <a class="button lime" href="#case-studies" data-i18n="explore">Explore my work ↓</a>
-          <a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a>
+  <section class="desktop" id="home" data-screen aria-labelledby="intro">
+    <div class="desktop-intro">
+      <p class="speech" data-i18n="welcome">Welcome!</p>
+      <div class="avatar avatar-home">
+        <div class="avatar-tilt">
+          <img src="./avatar.png" alt="Illustrated avatar of Mohamad Mirzaei" data-i18n-alt="avatarAlt" width="520" height="520" fetchpriority="high">
+          <img class="avatar-blink" src="./avatar-blink.png" alt="" width="149" height="43">
         </div>
       </div>
-      <div class="hero-aside">
-        <figure class="identity-panel">
-          <div class="profile-image">
-            <img src="./portrait.png" width="640" height="640" alt="Mohamad Mirzaei" data-i18n-alt="name" fetchpriority="high">
-          </div>
-          <figcaption><span data-i18n="location">Isfahan, Iran</span><bdi>UTC+03:30</bdi></figcaption>
-        </figure>
-        <a class="lab-teaser" href="?scenario=canary&amp;metric=p99#observability-evidence">
-          <svg viewBox="0 0 70 32" width="62" height="30" aria-hidden="true"><path d="M1 28h68M33 3v25" fill="none" stroke="currentColor" opacity=".3"/><path d="m1 24 8-2 8 2 8-3 8 1 8-13 8 2 8-7 6 4 6-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span><span class="eyebrow" data-i18n="labTeaserLabel">INTERACTIVE · SAMPLE DATA</span><strong data-i18n="labTeaser">Try a canary rollout</strong></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
+      <h1 id="intro" data-i18n="desktopName">Hello, I’m Mohamad Mirzaei.</h1>
+      <p data-i18n="desktopRole">Python Backend &amp; DevOps Engineer based in Isfahan.</p>
+      <a class="desktop-hint" href="#case-studies" data-i18n="desktopHint">Explore the project icons ↗</a>
     </div>
+    <nav class="desktop-apps" aria-label="Project shortcuts" data-i18n-label="shortcuts">
+      <a class="app app-supply" href="#supplynote"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10 16 4l12 6v12l-12 6-12-6Zm0 0 12 6 12-6m-12 6v12M10 7l12 6"/></svg></span><span lang="en">SupplyNote</span></a>
+      <a class="app app-relay" href="#relaydesk"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 18h6l4-11 5 18 4-7h5M4 5h24v22H4Z"/></svg></span><span lang="en">RelayDesk</span></a>
+      <a class="app app-release" href="#releasescope"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5v22h22M9 21l5-5 5 2 8-9m-6 0h6v6"/></svg></span><span lang="en">ReleaseScope</span></a>
+      <a class="app app-ledger" href="#ledgergate"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h15l5 5v19H7Zm15 0v6h5m-15 9 4 4 6-8"/></svg></span><span lang="en">LedgerGate</span></a>
+      <a class="app app-lab" href="?scenario=canary&amp;metric=p99#observability-evidence"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22h24M4 10h24m-16-6v24m9-24v24M4 24l7-10 5 3 6-8 6 3"/></svg></span><span data-i18n="labNav">Latency lab</span></a>
+      <a class="app app-code" href="https://github.com/mohamadmirzaei79/CodeStar"><span class="app-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m12 10-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span lang="en">CodeStar ↗</span></a>
+    </nav>
   </section>
-  <section class="band" id="case-studies">
-    <div class="wrap">
+  <section class="screen" id="case-studies" data-screen aria-label="Works" data-i18n-label="systems">
+    <div class="wrap work-index">
       <span class="anchor" id="work"></span>
-      <div class="section-head">
-        <p class="eyebrow"><bdi aria-hidden="true">01 /</bdi> <span data-i18n="workKicker">SELECTED SYSTEMS</span></p>
-        <h2 data-i18n="workTitle">Find the work that fits.</h2>
-        <p data-i18n="workIntro">Try four working demos with sample data and follow the decisions back to the code.</p>
+      <div class="screen-heading">
+        <h2><span data-i18n="worksHeading">Built to be explored.</span> <span class="muted" data-i18n="worksSubheading">From Python APIs to release checks.</span></h2>
       </div>
-      <ul class="role-paths" aria-label="Browse work by role" data-i18n-label="paths">
-        <li><a class="role-path" href="?projects=backend#projects" data-project-path="backend">
-          <span class="path-icon" aria-hidden="true">{ }</span>
-          <span class="path-copy"><strong data-i18n="backendPath">Backend &amp; APIs</strong><span data-i18n="backendPathNote">Python interfaces and reliable writes</span></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
-        </a></li>
-        <li><a class="role-path" href="?projects=erp#projects" data-project-path="erp">
-          <span class="path-icon" aria-hidden="true">✳</span>
-          <span class="path-copy"><strong data-i18n="aiErp">AI &amp; ERP</strong><span data-i18n="erpPathNote">Cited answers and approvals</span></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
-        </a></li>
-        <li><a class="role-path" href="?projects=reliability#projects" data-project-path="reliability">
-          <span class="path-icon" aria-hidden="true">∿</span>
-          <span class="path-copy"><strong data-i18n="reliabilityPath">DevOps &amp; reliability</strong><span data-i18n="reliabilityPathNote">Incident response and release checks</span></span>
-          <span class="link-arrow" aria-hidden="true">↗</span>
-        </a></li>
-      </ul>
-      <h3 id="projects" class="project-index-title" data-i18n="projectIndex">Project index</h3>
       <div class="project-controls" id="project-controls" hidden>
+        <span class="anchor" id="projects"></span>
         <div class="project-filter" role="group" aria-label="Filter projects" data-i18n-label="filterProjects">
           <button type="button" class="chip" data-project-filter="all" aria-pressed="true" data-i18n="all">All</button>
           <button type="button" class="chip" data-project-filter="erp" aria-pressed="false" data-i18n="aiErp">AI &amp; ERP</button>
@@ -100,10 +79,17 @@
         </div>
         <p id="project-count" role="status"></p>
       </div>
-      <div class="project-grid">
-      <article class="case lead-case" data-project-group="erp backend">
+      <div class="project-gallery">
+        <a class="work-card app-supply" href="#supplynote" data-project-group="erp backend"><span class="work-image"><img src="./inventory-evidence.png" alt="" width="1200" height="570" loading="lazy"></span><span class="work-caption"><strong lang="en">SupplyNote</strong><span data-i18n="supplyKicker">AI tools &amp; ERP integration</span></span></a>
+        <a class="work-card app-relay" href="#relaydesk" data-project-group="reliability backend"><span class="work-image"><img src="./relaydesk.png" alt="" width="1440" height="930" loading="lazy"></span><span class="work-caption"><strong lang="en">RelayDesk</strong><span data-i18n="relayKicker">Incident operations</span></span></a>
+        <a class="work-card app-release" href="#releasescope" data-project-group="reliability"><span class="work-image"><img src="./releasescope.png" alt="" width="1440" height="930" loading="lazy"></span><span class="work-caption"><strong lang="en">ReleaseScope</strong><span data-i18n="releaseKicker">Release observability</span></span></a>
+        <a class="work-card app-ledger" href="#ledgergate" data-project-group="erp"><span class="work-image"><img src="./ledgergate.png" alt="" width="1440" height="930" loading="lazy"></span><span class="work-caption"><strong lang="en">LedgerGate</strong><span data-i18n="ledgerKicker">ERPNext purchasing</span></span></a>
+      </div>
+      <p class="archive-work"><span data-i18n="archive">Earlier work in C#</span> · <a href="https://github.com/mohamadmirzaei79/CodeStar" data-i18n="codeStar">CodeStar positional text search ↗</a></p>
+    </div>
+    <div class="wrap project-details">
+      <article class="case" id="supplynote">
         <div class="case-copy">
-          <p class="feature-label" data-i18n="featured">FEATURED CASE STUDY</p>
           <p class="eyebrow" data-i18n="supplyKicker">AI tools &amp; ERP integration</p>
           <h3 lang="en">SupplyNote</h3>
           <p data-i18n="supplyIntro">A sales order takes projected stock from 42 units to −18. Ask the assistant which receipt closes the gap, then inspect the cited ERP records in its tool response. A Python MCP adapter exposes the same lookup to other apps.</p>
@@ -127,7 +113,7 @@
           <div class="technical-panel"><h4 data-i18n="questionToEvidence">Question to evidence</h4><ol class="pipeline"><li data-i18n="buyerQuestion">Buyer question</li><li data-i18n="intentClassifier">Intent classifier</li><li data-i18n="erpProjection">ERP projection</li><li data-i18n="citedAnswer">Cited answer</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/SupplyNote/#assistant" data-i18n="supplyScenario">Ask a question and inspect its tool response ↗</a></div>
         </div>
       </article>
-      <article class="case" data-project-group="reliability backend">
+      <article class="case" id="relaydesk">
         <a class="case-image" href="https://mohamadmirzaei79.github.io/RelayDesk/"><img src="./relaydesk.png" alt="RelayDesk’s four-stage incident board" data-i18n-alt="relayImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
           <p class="eyebrow" data-i18n="relayKicker">Incident operations</p>
@@ -150,7 +136,7 @@
         <div class="technical-panel"><h4 data-i18n="relayWorkflow">Incident INC-1042 · sample workflow</h4><ol class="pipeline"><li data-i18n="checkoutLatency">Inspect checkout latency</li><li data-i18n="mitigation">Record a mitigation</li><li data-i18n="shiftBriefing">Review the shift briefing</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/RelayDesk/?view=handoff" data-i18n="relayScenario">Filter the briefing by operator ↗</a></div>
         <ul class="tags" aria-label="RelayDesk technologies"><li>FastAPI</li><li>Django ORM</li><li>PostgreSQL</li><li>Node.js</li><li>Helm</li></ul>
       </article>
-      <article class="case" data-project-group="reliability">
+      <article class="case" id="releasescope">
         <a class="case-image" href="https://mohamadmirzaei79.github.io/ReleaseScope/"><img src="./releasescope.png" alt="ReleaseScope’s verdict, before-and-after metrics and latency chart" data-i18n-alt="releaseImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
           <p class="eyebrow" data-i18n="releaseKicker">Release observability</p>
@@ -173,7 +159,7 @@
         <div class="technical-panel"><h4 data-i18n="releaseSample">Checkout API · sample p95</h4><div class="comparison"><span><bdi>225 ms</bdi> <small data-i18n="before">Before</small></span><span aria-hidden="true">→</span><span><bdi>374 ms</bdi> <small data-i18n="after">After</small></span></div><a class="scenario-link" href="https://mohamadmirzaei79.github.io/ReleaseScope/?release=checkout-api-2.8.0&amp;metric=p95" data-i18n="releaseScenario">Inspect and export the CI verdict ↗</a></div>
         <ul class="tags" aria-label="ReleaseScope technologies"><li>Python</li><li>FastAPI</li><li>HTTP metrics</li><li>Docker</li></ul>
       </article>
-      <article class="case" data-project-group="erp">
+      <article class="case" id="ledgergate">
         <a class="case-image" href="https://mohamadmirzaei79.github.io/LedgerGate/"><img src="./ledgergate.png" alt="LedgerGate purchase review docket" data-i18n-alt="ledgerImage" width="1440" height="930" loading="lazy"></a>
         <div class="case-copy">
           <p class="eyebrow" data-i18n="ledgerKicker">ERPNext purchasing</p>
@@ -196,14 +182,12 @@
         <div class="technical-panel"><h4 data-i18n="purchaseWorkflow">Purchase approval · sample workflow</h4><ol class="pipeline"><li data-i18n="inspectOrder">Inspect the order</li><li data-i18n="recordDecision">Record a decision</li><li data-i18n="checkAudit">Check the audit log</li></ol><a class="scenario-link" href="https://mohamadmirzaei79.github.io/LedgerGate/?view=log" data-i18n="ledgerScenario">Explore and export the decision log ↗</a></div>
         <ul class="tags" aria-label="LedgerGate technologies"><li>ERPNext v16</li><li>Frappe</li><li>Python</li><li>JavaScript</li></ul>
       </article>
-      </div>
-      <p class="archive-work"><span data-i18n="archive">Earlier work in C#</span> · <a href="https://github.com/mohamadmirzaei79/CodeStar" data-i18n="codeStar">CodeStar positional text search ↗</a></p>
     </div>
   </section>
-  <section class="band lab" id="observability-evidence">
+  <section class="screen lab" id="observability-evidence" data-screen>
     <div class="wrap">
       <span class="anchor" id="telemetry"></span>
-      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">02 /</bdi> <span data-i18n="labKicker">INTERACTIVE TELEMETRY</span></p><h2 data-i18n="labTitle">Observability lab</h2><p data-i18n="labIntro">Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
+      <div class="screen-heading"><h2 data-i18n="labTitle">Observability lab</h2><p class="muted" data-i18n="labIntro">Explore how tail latency, throughput and errors change across three simulated traffic scenarios.</p></div>
       <div class="lab-frame">
         <div class="lab-head"><div><p class="eyebrow" data-i18n="labData">Simulated request data</p><h3 data-i18n="labProfile">Latency &amp; throughput profile</h3></div><label for="metric"><span data-i18n="metric">Metric</span> <select id="metric"><option value="p99" data-i18n="p99">p99 latency</option><option value="rps" data-i18n="rps">Throughput</option><option value="errors" data-i18n="errors">HTTP 5xx rate</option></select></label></div>
         <div class="lab-selection" role="group" aria-label="Traffic scenario" data-i18n-label="trafficScenario">
@@ -218,9 +202,15 @@
       </div>
     </div>
   </section>
-  <section class="band experience" id="experience">
+  <section class="screen about" id="about" data-screen aria-labelledby="about-title">
+    <div class="about-intro wrap">
+      <img class="avatar" src="./avatar.png" width="180" height="180" alt="" loading="lazy">
+      <h2 id="about-title" data-i18n="aboutIntro">Hello, I’m Mohamad. I’m a Python backend and DevOps engineer in Isfahan, Iran. I build services that explain their answers and delivery pipelines that make releases easy to verify.</h2>
+      <a class="button primary" href="#experience" data-i18n="scrollExperience">Experience ↓</a>
+    </div>
+    <div class="band experience" id="experience">
     <div class="wrap experience-layout">
-      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">03 /</bdi> <span data-i18n="career">CAREER</span></p><h2 data-i18n="experience">Experience</h2><p data-i18n="experienceIntro">Professional work in backend engineering and service operations.</p><a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a></div>
+      <div class="section-head"><h3 data-i18n="experience">Experience</h3><p data-i18n="experienceIntro">Professional work in backend engineering and service operations.</p><a class="button" href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resume">Resume PDF ↓</a></div>
       <div>
         <ol class="timeline">
           <li><div class="timeline-date" data-i18n="sobhanDates">Nov 2024 – Present</div><article><h3 data-i18n="pythonRole">Python Backend Developer</h3><p class="company" data-i18n="sobhan">Sobhan Tech</p><ul><li data-i18n="sobhanSearch">Build FastAPI and Chainlit features for internal document search, including follow-up questions and reranking Qdrant results.</li><li data-i18n="sobhanDashboards">Contribute React and Next.js dashboards for administering chatbot applications.</li><li data-i18n="sobhanReleases">Maintain automated tests and CI/CD pipelines and deliver releases with Docker, Helm, Kubernetes and Argo CD.</li></ul></article></li>
@@ -229,11 +219,11 @@
         <p class="archive-work"><strong data-i18n="education">Education</strong> · <span data-i18n="educationNote">B.Sc. in Electrical Engineering (Power Engineering), Islamic Azad University, Isfahan (Khorasgan) Branch · September 2026</span></p>
       </div>
     </div>
-  </section>
-  <section class="band" id="engineering-toolkit">
+    </div>
+    <div class="band" id="engineering-toolkit">
     <div class="wrap">
       <span class="anchor" id="stack"></span>
-      <div class="section-head"><p class="eyebrow"><bdi aria-hidden="true">04 /</bdi> <span data-i18n="toolkitKicker">ENGINEERING LIFECYCLE</span></p><h2 data-i18n="toolkitTitle">From APIs to Kubernetes.</h2><p data-i18n="toolkitIntro">Languages, frameworks and tools across the application lifecycle.</p></div>
+      <div class="section-head"><h3 data-i18n="toolkitTitle">From APIs to Kubernetes.</h3><p data-i18n="toolkitIntro">Languages, frameworks and tools across the application lifecycle.</p></div>
       <div class="toolkit">
         <article><span class="domain-icon" aria-hidden="true">{ }</span><h3 data-i18n="appDevelopment">Backend &amp; application development</h3><p data-i18n="appDevelopmentNote">Build APIs, conversational interfaces and administration dashboards.</p><ul class="tags"><li>Python</li><li>FastAPI</li><li>Django REST Framework</li><li>Node.js</li><li>React</li><li>Next.js</li></ul></article>
         <article><span class="domain-icon" aria-hidden="true">▦</span><h3 data-i18n="infrastructure">Infrastructure &amp; orchestration</h3><p data-i18n="infrastructureNote">Package services and deploy them through repeatable CI/CD and GitOps workflows.</p><ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Argo CD</li><li>GitLab CI/CD</li></ul></article>
@@ -241,30 +231,60 @@
         <article><span class="domain-icon" aria-hidden="true">∿</span><h3 data-i18n="observability">Observability &amp; reliability</h3><p data-i18n="observabilityNote">Monitor service health and verify behavior across unit, integration and end-to-end tests.</p><ul class="tags"><li>Prometheus</li><li>Grafana</li><li data-i18n="integrationTesting">Integration testing</li><li data-i18n="endToEndTesting">End-to-end testing</li></ul></article>
       </div>
     </div>
+    </div>
   </section>
-</main>
-<footer class="band" id="contact">
-    <div class="wrap contact-card">
-      <div class="section-head">
-        <p class="eyebrow" data-i18n="contactKicker">OPEN FOR REMOTE ROLES</p>
-        <h2 data-i18n="contactTitle">Let’s ship your next system.</h2>
-        <p data-i18n="contactNote">I’m based in Isfahan and open to remote Python backend and platform engineering roles, including contract work.</p>
-      </div>
-      <div class="contact-actions">
-        <div class="actions">
-          <button class="button lime" id="copy-email" type="button" data-i18n="copyEmail" hidden>Copy email</button>
-          <a class="button" href="https://github.com/mohamadmirzaei79">GitHub ↗</a>
-          <a class="button" href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">LinkedIn ↗</a>
-          <a class="button" href="https://t.me/mh_7x9">Telegram ↗</a>
+  <section class="screen contact" id="contact" data-screen aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="screen-heading"><h2 id="contact-title" data-i18n="contactTitle">Get in touch!</h2><p class="muted" data-i18n="contactSubheading">I’m open to remote engineering roles.</p></div>
+      <div class="conversation">
+        <div class="conversation-header">
+          <img class="avatar" src="./avatar.png" width="46" height="46" alt="" loading="lazy">
+          <strong data-i18n="name">Mohamad Mirzaei</strong>
+        </div>
+        <div class="messages">
+          <p class="message" data-i18n="hello">Hey there!</p>
+          <p class="message" data-i18n="contactNote">I’m based in Isfahan and open to remote Python backend and platform engineering roles, including contract work.</p>
+          <p class="message" data-i18n="draftNote">Tell me what you’re working on. Your message opens as a draft in your email app.</p>
+        </div>
+        <form id="contact-form" hidden>
+          <label for="contact-message" class="visually-hidden" data-i18n="yourMessage">Your message</label>
+          <textarea id="contact-message" rows="2" maxlength="1500" required data-i18n-placeholder="yourMessage" placeholder="Your message"></textarea>
+          <button class="button primary" type="submit" data-i18n="openDraft">Open draft ↗</button>
+        </form>
+        <div class="conversation-links">
+          <a id="email-address" href="mailto:mirzaeim.mo@gmail.com" lang="en" dir="ltr">mirzaeim.mo@gmail.com</a>
+          <button class="button" id="copy-email" type="button" data-i18n="copyEmail" hidden>Copy email</button>
         </div>
         <p id="copy-status" role="status"></p>
       </div>
-      <div class="footer-line">
-        <span data-i18n="name">Mohamad Mirzaei</span>
-        <a id="email-address" href="mailto:mirzaeim.mo@gmail.com" lang="en" dir="ltr">mirzaeim.mo@gmail.com</a>
-        <a href="#top" data-i18n="backTop">Back to top ↑</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer wrap">
+  <span data-i18n="name">Mohamad Mirzaei</span>
+  <nav aria-label="Social and contact links" data-i18n-label="socialLinks">
+    <a href="https://www.linkedin.com/in/mohammad-mirzaei-3802b724a">LinkedIn</a>
+    <a href="https://github.com/mohamadmirzaei79">GitHub</a>
+    <a href="mailto:mirzaeim.mo@gmail.com" data-i18n="emailLink">Email</a>
+    <a href="https://t.me/mh_7x9">Telegram</a>
+    <a href="./Mohamad_Mirzaei_Resume_EN.pdf" download data-i18n="resumeLink">Résumé</a>
+  </nav>
+</footer>
+<template id="case-window">
+  <div class="case-window">
+    <div class="browser-bar">
+      <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <div class="case-tabs" role="tablist" aria-label="Case study sections" data-i18n-label="caseSections">
+        <button type="button" role="tab" data-panel="overview" data-i18n="overview">Overview</button>
+        <button type="button" role="tab" data-panel="architecture" data-i18n="architectureTab">Architecture</button>
+        <button type="button" role="tab" data-panel="demo" data-i18n="demoTab">Demo &amp; code</button>
       </div>
     </div>
-</footer>
+    <div class="browser-address"><a href="#case-studies" data-i18n="backToWork">← All works</a><span></span></div>
+    <div class="case-panel" role="tabpanel" tabindex="0" data-panel="overview"></div>
+    <div class="case-panel" role="tabpanel" tabindex="0" data-panel="architecture"></div>
+    <div class="case-panel" role="tabpanel" tabindex="0" data-panel="demo"></div>
+  </div>
+</template>
 </body>
 </html>
