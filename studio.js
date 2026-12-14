@@ -3,7 +3,7 @@ function setTheme(value) {
   const dark = value === "dark";
   document.documentElement.dataset.theme = value;
   theme.setAttribute("aria-pressed", String(dark));
-  document.querySelector('meta[name="theme-color"]').content = dark ? "#0d1420" : "#f6f3ec";
+  document.querySelector('meta[name="theme-color"]').content = dark ? "#090c18" : "#f6f3ec";
 }
 let preference = "dark";
 try { if (localStorage.getItem("mm-theme") === "light") preference = "light"; } catch {}
